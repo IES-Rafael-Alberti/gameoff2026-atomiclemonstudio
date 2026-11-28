@@ -33,6 +33,7 @@ func _ready() -> void:
 
 			# Disable automatic camera parallax.
 			child.follow_viewport = false
+			child.ignore_camera_scroll = true # Sin esto salta al temblar la cámara
 
 	last_player_x = player.global_position.x
 
