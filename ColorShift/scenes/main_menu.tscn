@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dcxhere4tpmn4"]
 
-[ext_resource type="Script" uid="uid://dlvmfvypu8xj8" path="res://Scripts/menu.gd" id="1_wu84c"]
+[ext_resource type="Script" uid="uid://dlvmfvypu8xj8" path="res://scripts/menu.gd" id="1_wu84c"]
 [ext_resource type="Texture2D" uid="uid://vkqsj56yw4x2" path="res://assets/general/castle-background.png" id="2_wu84c"]
 [ext_resource type="PackedScene" uid="uid://bagn5wawoecg4" path="res://scenes/options_menu.tscn" id="5_8ln24"]
 [ext_resource type="Texture2D" uid="uid://eknd86g2wg75" path="res://assets/general/larry.png" id="5_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://dgvv1on2khl8h" path="res://assets/general/title.png" id="6_title"]
-[ext_resource type="Script" uid="uid://btlny5dc8e42c" path="res://Scripts/menu_editor_preview.gd" id="7_prev"]
+[ext_resource type="Script" uid="uid://btlny5dc8e42c" path="res://scripts/menu_editor_preview.gd" id="7_prev"]
 [ext_resource type="Shader" uid="uid://brbfjvcvesuxl" path="res://shader/larry_menu_shader.gdshader" id="8_beam"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
