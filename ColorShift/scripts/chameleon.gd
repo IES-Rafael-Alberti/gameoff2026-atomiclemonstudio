@@ -8,12 +8,15 @@ signal health_changed(new_health: int)
 @export var heatseeker_scene: PackedScene
 @export var platforms_spell_scene: PackedScene
 
-@export var health: int = 7
+@export var health: int = 6
 
 # Physics and recovery settings.
 @export var gravity: float = 980.0
 @export var fall_delay: float = 0.15
 @export var jump_recovery_duration: float = 0.6
+@export var fall_detection_start_delay: float = 0.3
+
+var can_detect_falls: bool = false
 
 # Projectile attack settings.
 @export var projectile_count: int = 16
@@ -77,8 +80,12 @@ func _ready() -> void:
 	starting_position = global_position
 	sprite.play("idle")
 
-	# Notify the health bar of the initial health.
 	health_changed.emit(health)
+
+	# Give the boss time to settle onto its platform.
+	await get_tree().create_timer(fall_detection_start_delay).timeout
+
+	can_detect_falls = true
 
 
 # --------------------------------------------------
@@ -102,7 +109,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	# Detect when the Chameleon loses the floor.
-	if not is_on_floor() and velocity.y > 0.0:
+	if can_detect_falls and not is_on_floor() and velocity.y > 0.0:
 		if not is_recovering:
 			_start_fall()
 
@@ -250,8 +257,9 @@ func _run_boss_sequence() -> void:
 # SPELLS
 # --------------------------------------------------
 
+
 func cast_spell(spell_name: String) -> void:
-	if not is_alive or is_recovering:
+	if not is_inside_tree() or not is_alive or is_recovering:
 		return
 
 	var current_token: int = action_token
@@ -260,26 +268,34 @@ func cast_spell(spell_name: String) -> void:
 	sprite.play("cast")
 
 	# Wait for cast animation to finish or be interrupted.
-	while is_alive and current_token == action_token:
+	while is_inside_tree() and is_alive and current_token == action_token:
 		if sprite.animation != &"cast":
 			return
 
 		if not sprite.is_playing():
 			break
 
-		await get_tree().process_frame
+		var tree := get_tree()
+		if tree == null:
+			return
 
-	# Cancel the spell if a fall interrupted the cast.
-	if not is_alive or current_token != action_token:
+		await tree.process_frame
+
+	# Check whether the boss still exists.
+	if not is_inside_tree() or not is_alive:
+		return
+
+	# Cancel if the attack was interrupted.
+	if current_token != action_token:
 		return
 
 	if is_recovering:
 		return
 
-	# Immediately return to idle after cast finishes.
+	# Return to idle after casting.
 	sprite.play("idle")
 
-	# Execute the spell while idle animation is playing.
+	# Execute the spell.
 	await spawn_spell(spell_name, current_token)
 
 

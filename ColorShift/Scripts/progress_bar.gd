@@ -4,6 +4,7 @@ extends TextureProgressBar
 @export var chameleon: CharacterBody2D
 
 var max_health: float = 100.0
+var health_tween: Tween
 
 
 func _ready() -> void:
@@ -13,7 +14,7 @@ func _ready() -> void:
 
 	max_health = float(chameleon.health)
 
-	min_value = 0
+	min_value = 0.0
 	max_value = max_health
 	step = 1.0
 	value = max_health
@@ -25,10 +26,22 @@ func _ready() -> void:
 
 
 func _on_health_changed(new_health: int) -> void:
-	var tween := create_tween()
-	tween.tween_property(
+	# Cancel any previous animation.
+	if health_tween != null and health_tween.is_running():
+		health_tween.kill()
+
+	# Clamp the new health.
+	var target_health: float = clampf(
+		float(new_health),
+		min_value,
+		max_health
+	)
+
+	# Animate towards the new health.
+	health_tween = create_tween()
+	health_tween.tween_property(
 		self,
 		"value",
-		clampf(float(new_health), 0.0, max_health),
+		target_health,
 		0.2
-	)
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

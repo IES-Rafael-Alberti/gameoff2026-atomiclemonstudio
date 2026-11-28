@@ -110,7 +110,6 @@ max_value = 6.0
 value = 6.0
 texture_under = ExtResource("15_6tdb6")
 texture_progress = ExtResource("16_642gq")
-texture_progress_offset = Vector2(4, 0)
 script = ExtResource("17_6tdb6")
 chameleon = NodePath("../BeChamel")
 
