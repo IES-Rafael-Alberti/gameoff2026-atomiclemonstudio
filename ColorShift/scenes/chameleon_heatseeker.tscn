@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bc0dy268n326w"]
 
-[ext_resource type="Script" uid="uid://csvbsyvmwrbwn" path="res://Scripts/chameleon_heatseeker.gd" id="1_2uujc"]
+[ext_resource type="Script" uid="uid://csvbsyvmwrbwn" path="res://scripts/chameleon_heatseeker.gd" id="1_2uujc"]
 [ext_resource type="Texture2D" uid="uid://py2lxo4f8s5v" path="res://assets/sprites/attacks/fireeeee.png" id="2_2uujc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pn6cq"]
