@@ -3,7 +3,7 @@ extends Node2D
 
 @export var effect_duration: float = 1.0
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite := get_node_or_null("Sprite2D") as Sprite2D
 
 
 func _ready() -> void:
