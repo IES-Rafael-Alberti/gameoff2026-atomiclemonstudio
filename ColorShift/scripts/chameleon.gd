@@ -88,6 +88,13 @@ func _ready() -> void:
 	can_detect_falls = true
 
 
+func _exit_tree() -> void:
+	# The level is reloading (player died) or closing: stop the pending attack
+	# loops, which would otherwise call get_tree() on a node outside the tree.
+	is_alive = false
+	action_token += 1
+
+
 # --------------------------------------------------
 # PHYSICS AND FALL DETECTION
 # --------------------------------------------------
@@ -137,7 +144,12 @@ func _start_fall() -> void:
 
 func _wait_for_landing() -> void:
 	while not is_on_floor():
+		if not is_inside_tree():
+			return
 		await get_tree().physics_frame
+
+	if not is_inside_tree():
+		return
 
 	if is_defeated:
 		_recover_from_fall()
@@ -150,6 +162,9 @@ func _recover_from_fall() -> void:
 	# Play hit animation after landing.
 	sprite.play("hit")
 	await _wait_for_animation("hit")
+
+	if not is_inside_tree():
+		return
 
 	# Return to the original position.
 	is_returning = true
@@ -168,6 +183,9 @@ func _recover_from_fall() -> void:
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 	await tween.finished
+
+	if not is_inside_tree():
+		return
 
 	global_position = starting_position
 
