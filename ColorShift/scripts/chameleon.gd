@@ -4,6 +4,26 @@ extends CharacterBody2D
 signal boss_defeated
 signal health_changed(new_health: int)
 
+
+# Horizontal projectile wall settings.
+@export var horizontal_wall_count: int = 6
+@export var horizontal_wall_speed: float = 350.0
+@export var horizontal_wall_interval: float = 0.8
+@export var horizontal_wall_projectile_spacing: float = 32.0
+
+@export var horizontal_wall_gap_height: float = 127.0
+
+@export var horizontal_wall_rows: int = 6
+@export var horizontal_wall_columns: int = 5
+
+# Platform heights measured upwards from the ground.
+@export var horizontal_wall_odd_column_height: float = 190.0
+@export var horizontal_wall_even_column_height: float = 127.0
+
+# Set to 0 to use the bottom of the viewport as the ground.
+@export var horizontal_wall_ground_screen_y: float = 0.0
+
+
 @export var projectile_scene: PackedScene
 @export var heatseeker_scene: PackedScene
 @export var platforms_spell_scene: PackedScene
@@ -70,6 +90,7 @@ var action_token: int = 0
 # BOSS ATTACK SEQUENCE
 # --------------------------------------------------
 
+
 var boss_sequence: Array[Dictionary] = [
 	{"action": "cast", "spell": "projectile"},
 	{"action": "wait", "duration": 1.0},
@@ -78,6 +99,9 @@ var boss_sequence: Array[Dictionary] = [
 	{"action": "wait", "duration": 1.5},
 
 	{"action": "cast", "spell": "platforms_spell"},
+	{"action": "wait", "duration": 2.0},
+
+	{"action": "cast", "spell": "horizontal_wall"},
 	{"action": "wait", "duration": 2.0}
 ]
 
@@ -349,6 +373,8 @@ func spawn_spell(spell_name: String, token: int) -> void:
 		"platforms_spell":
 			spawn_platforms_spell()
 
+		"horizontal_wall":
+			await spawn_horizontal_wall_attack(token)
 		_:
 			push_warning("Unknown Chameleon spell: " + spell_name)
 
@@ -513,6 +539,146 @@ func spawn_projectile_line(
 		projectile.global_position = (
 			screen_to_world * spawn_screen_position
 		)
+
+
+
+# --------------------------------------------------
+# HORIZONTAL PROJECTILE WALL ATTACK
+# --------------------------------------------------
+
+func spawn_horizontal_wall_attack(token: int) -> void:
+	if projectile_scene == null:
+		push_error("Chameleon: projectile_scene is not assigned!")
+		return
+
+	if projectile_colors.is_empty():
+		push_warning("Chameleon: No projectile colours configured!")
+		return
+
+	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
+
+	var screen_to_world: Transform2D = (
+		get_viewport().get_canvas_transform().affine_inverse()
+	)
+
+	var ground_y: float = horizontal_wall_ground_screen_y
+
+	# Automatically use the bottom of the viewport as the ground.
+	if ground_y <= 0.0:
+		ground_y = viewport_size.y
+
+	var current_direction: float = 1.0
+
+	for wall_index in range(horizontal_wall_count):
+		if not is_inside_tree() or not is_alive or token != action_token:
+			return
+
+		# Choose a random platform column and row.
+		var selected_column: int = randi_range(
+			0,
+			horizontal_wall_columns - 1
+		)
+
+		var selected_row: int = randi_range(
+			0,
+			horizontal_wall_rows - 1
+		)
+
+		# Odd columns start at 190 pixels.
+		# Even columns start at 127 pixels.
+		var first_height: float
+
+		if selected_column % 2 == 0:
+			first_height = horizontal_wall_odd_column_height
+		else:
+			first_height = horizontal_wall_even_column_height
+
+		var platform_height: float = (
+			first_height + selected_row * 127.0
+		)
+
+		# Place the opening immediately above the selected platform.
+		var platform_screen_y: float = ground_y - platform_height
+
+		var gap_center_y: float = (
+			platform_screen_y - horizontal_wall_gap_height * 0.5
+		)
+
+		# Pick one random projectile colour for this entire wall.
+		var selected_color: String = projectile_colors.pick_random()
+
+		# First wall goes right, second goes left, and so on.
+		var direction: float = current_direction
+
+		var spawn_x: float
+
+		if direction > 0.0:
+			spawn_x = -40.0
+		else:
+			spawn_x = viewport_size.x + 40.0
+
+		# Build the vertical wall.
+		var screen_y: float = 0.0
+
+		while screen_y <= viewport_size.y:
+			if not is_inside_tree() or not is_alive or token != action_token:
+				return
+
+			# Leave the 127-pixel safe opening.
+			var inside_safe_gap: bool = (
+				absf(screen_y - gap_center_y)
+				< horizontal_wall_gap_height * 0.5
+			)
+
+			if not inside_safe_gap:
+				var projectile := projectile_scene.instantiate() as Area2D
+
+				if projectile == null:
+					push_error("Chameleon: Projectile root must be Area2D!")
+					return
+
+				if not projectile.has_method("setup_horizontal"):
+					push_error(
+						"Chameleon: Projectile is missing setup_horizontal()!"
+					)
+					projectile.free()
+					return
+
+				projectile.call(
+					"setup_horizontal",
+					selected_color,
+					horizontal_wall_speed * _rage(),
+					direction
+				)
+
+				_spell_parent().add_child(projectile)
+
+				projectile.global_position = (
+					screen_to_world * Vector2(spawn_x, screen_y)
+				)
+
+			screen_y += horizontal_wall_projectile_spacing
+
+		# Wait until the entire wall crosses the screen.
+		var travel_time: float = (
+			(viewport_size.x + 80.0)
+			/ maxf(horizontal_wall_speed * _rage(), 1.0)
+		)
+
+		await get_tree().create_timer(travel_time).timeout
+
+		if not is_inside_tree() or not is_alive or token != action_token:
+			return
+
+		# Alternate direction for the next wall.
+		current_direction *= -1.0
+
+		if wall_index < horizontal_wall_count - 1:
+			await get_tree().create_timer(
+				horizontal_wall_interval / _rage()
+			).timeout
+
+	# Attack finished.
 
 
 # --------------------------------------------------
