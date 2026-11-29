@@ -9,6 +9,9 @@ signal health_changed(new_health: int)
 @export var platforms_spell_scene: PackedScene
 
 @export var health: int = 6
+@export var rage_per_hit: float = 0.15 # Cuánto acelera por cada golpe recibido
+
+var max_health: int
 
 # Physics and recovery settings.
 @export var gravity: float = 980.0
@@ -77,6 +80,7 @@ var boss_sequence: Array[Dictionary] = [
 
 
 func _ready() -> void:
+	max_health = health
 	starting_position = global_position
 	sprite.play("idle")
 
@@ -257,7 +261,7 @@ func _run_boss_sequence() -> void:
 			match action:
 				"wait":
 					var duration: float = instruction.get("duration", 1.0)
-					await get_tree().create_timer(duration).timeout
+					await get_tree().create_timer(duration / _rage()).timeout
 
 				"cast":
 					var spell_name: String = instruction.get("spell", "")
@@ -397,7 +401,7 @@ func spawn_heatseeker() -> void:
 	heatseeker.call(
 		"setup",
 		selected_color,
-		heatseeker_speed,
+		heatseeker_speed * _rage(),
 		heatseeker_damage
 	)
 
@@ -443,7 +447,7 @@ func spawn_projectile_attack(token: int) -> void:
 		)
 
 		await get_tree().create_timer(
-			projectile_line_interval
+			projectile_line_interval / _rage()
 		).timeout
 
 		if not is_alive or token != action_token:
@@ -454,7 +458,7 @@ func spawn_projectile_attack(token: int) -> void:
 	)
 
 	var travel_time: float = vertical_distance / maxf(
-		projectile_speed,
+		projectile_speed * _rage(),
 		1.0
 	)
 
@@ -478,7 +482,7 @@ func spawn_projectile_line(
 			push_error("Chameleon: Projectile root must be Area2D!")
 			return
 
-		projectile.call("setup", color, projectile_speed)
+		projectile.call("setup", color, projectile_speed * _rage())
 
 		_spell_parent().add_child(projectile)
 
@@ -499,6 +503,10 @@ func spawn_projectile_line(
 # --------------------------------------------------
 # DAMAGE AND DEATH
 # --------------------------------------------------
+
+func _rage() -> float:
+	return 1.0 + rage_per_hit * (max_health - health)
+
 
 func take_damage(amount: int) -> void:
 	if not is_alive:
