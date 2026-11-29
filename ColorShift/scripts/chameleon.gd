@@ -9,8 +9,8 @@ signal health_changed(new_health: int)
 # ATTACK SCRIPTS
 # --------------------------------------------------
 
-const DownwardProjectileAttack = preload("res://Scripts/chameleon_downward_projectile.gd")
-const SideProjectileAttack = preload("res://Scripts/chameleon_side_projectile.gd")
+const DownwardProjectileAttack = preload("res://scripts/chameleon_downward_projectile.gd")
+const SideProjectileAttack = preload("res://scripts/chameleon_side_projectile.gd")
 
 var _downward_attack = DownwardProjectileAttack.new()
 var _side_attack = SideProjectileAttack.new()
