@@ -82,7 +82,7 @@ var can_detect_falls: bool = false
 
 @export var horizontal_wall_gap_height: float = 127.0
 
-@export var horizontal_wall_rows: int = 6
+@export var horizontal_wall_rows: int = 3 # filas de plataformas del nivel 8
 @export var horizontal_wall_columns: int = 5
 
 @export var horizontal_wall_odd_column_height: float = 190.0
