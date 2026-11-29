@@ -38,6 +38,9 @@ directories/dch_directory={
 "larry": "res://dialogues/larry.dch"
 }
 directories/dtl_directory={
+"after_the_final": "res://dialogues/after_the_final.dtl",
+"before_the_final": "res://dialogues/before_the_final.dtl",
+"second_wheel": "res://dialogues/second_wheel.dtl",
 "timeline": "res://dialogues/timeline.dtl"
 }
 layout/style_directory={
@@ -75,7 +78,7 @@ audio/channel_defaults={
 "loop": false,
 "volume": 0.0
 },
-"music": {
+"Master": {
 "audio_bus": "",
 "fade_length": 0.0,
 "loop": true,

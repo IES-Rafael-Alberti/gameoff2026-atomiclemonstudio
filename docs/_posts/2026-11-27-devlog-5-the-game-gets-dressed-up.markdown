@@ -3,54 +3,52 @@ layout: post
 title: "Devlog 5: the game gets dressed up"
 date: 2026-11-27 12:00:00 +0100
 categories: dev-log
-description: Dev log 5 of ColorShift (24 to 27 November). New menus with pixel fonts and level cards, carrots to collect, coyote time, levels 1 to 3 remade, level 6 and new illustrations of Larry and the enemies.
+description: Dev log 5 of ColorShift (24 to 27 November). New menus and level cards, carrots to collect, a little help when jumping, levels 1 to 3 remade, level 6 and a lot of new art of Larry and friends.
 breadcrumb:
   - title: Dev log
     url: /dev-log/
 ---
 
-## What these days were about
+## Hello again!
 
-In the [fourth devlog]({{ '/dev-log/2026/11/25/week-4-enemies-come-alive.html' | relative_url }}) the enemies came alive. Since then the work has been about **how the game looks and feels**: new menus, a new look for the first levels, something to collect and one more level. Lorena also drew a set of illustrations for the devlogs, so this one has more art than usual.
+In the [fourth devlog]({{ '/dev-log/2026/11/25/week-4-enemies-come-alive.html' | relative_url }}) the enemies came alive. Since then we have been busy making the game **look and feel** nicer: new menus, a new look for the first levels, carrots to collect and one more level. And Lorena drew a bunch of illustrations just for the devlogs, so this one comes with more art than usual. Enjoy!
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/fifthpost/Devlog1.PNG' | relative_url }}" width="1600" height="1200"
-       alt="Larry with round glasses and a worried face, raising one finger as if he is about to explain something.">
-  <figcaption><strong>Larry.</strong> He has a few things to explain.</figcaption>
+       alt="Larry with round glasses and a worried face, raising one finger as if about to explain something.">
+  <figcaption><strong>Larry.</strong> Ahem. A few things to explain first.</figcaption>
 </figure>
 
 ## New menus
 
-Every menu now shares one style, built in code so all of them change at once:
+The menus got a full makeover, and now they all share the same style:
 
-- **Pixel fonts:** Press Start 2P for titles, buttons and level names, and VT323 for the rest of the text. They are the same two fonts as this website.
-- **Pixel buttons:** buttons, toggles and volume sliders have their own pixel art. The buttons are drawn at whole multiples of their 80×16 art, so the pixels stay square.
-- **Main menu:** a castle background, the ColorShift title and a picture of Larry.
-- **Level select:** each level is a **card** with a window for its picture and a strip for its name. Locked levels show a door instead of the picture. The card and the panels of the menus are drawn by Lorena.
-- **Focus:** with the keyboard or the gamepad, the selected button gets a yellow ring. With the mouse, the ring hides and hovering highlights the buttons instead, so there is never more than one button highlighted.
-- **Options:** the text has a black outline, so it reads well over the light background.
+- **Main menu:** a castle in the background, the ColorShift title and a picture of Larry.
+- **Level select:** every level is a **card** with its picture and its name. Locked levels show a closed door, so you know there is more to come. The cards and the menu panels are drawn by Lorena.
+- **Pixel buttons:** buttons, switches and volume sliders have their own pixel art.
+- **Keyboard, gamepad or mouse:** whatever you play with, the button you are on always lights up.
 
-A shader that moves a diagonal shine over Larry in the main menu is also started.
+And Larry's picture in the main menu is getting a shiny new effect. More about it soon!
 
-## Carrots
+## Carrots!
 
-The collectables of the levels are now **carrots**. There are 10 in the whole game. When Larry picks one up, a counter like **3/10** fades in at the corner of the screen, stays for two seconds and fades out.
+The things to collect in the levels are now **carrots**, 10 in the whole game. Pick one up and a small counter like **3/10** pops up in the corner for a moment, so you always know how many you have. What are they for? You will see...
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/fifthpost/Devlog2.png' | relative_url }}" width="1600" height="1200"
-       alt="Larry, nervous, holds a carrot with crosses for eyes. Next to him there is a gravestone that says Larry 2026, with his paintbrush leaning on it.">
+       alt="Larry, nervous, holds a carrot with crosses for eyes. Next to Larry there is a gravestone that says Larry 2026, with a paintbrush leaning on it.">
   <figcaption><strong>Larry and a carrot.</strong> Not every carrot makes it.</figcaption>
 </figure>
 
-## Coyote time
+## A little help when jumping
 
-If Larry walks off a ledge, he can still jump for a moment after leaving it (0.12 seconds). It only works when he walks off, not in the middle of a jump. Jumps that felt "too late" by a hair now work.
+Ever walked off a ledge and pressed jump just a little too late? Now Larry can still jump for a tiny moment after leaving the edge. Game makers call this **coyote time**, after the cartoon coyote that runs off a cliff and only falls when it looks down. Those jumps that felt "too late" by a hair now work.
 
 ## Levels 1 to 3, remade
 
-All the levels now paint with **the same tileset**, the one of level 7, including the barriers. Levels 1, 2 and 3 used an older one, so Antonio moved them to the new tileset and **remade them**: they have a new look and new puzzles that make sense with the mechanics the game has now. Levels 4 and 5 also look better.
+All the levels now use **the same set of tiles**, the one from level 7. Levels 1, 2 and 3 still used an older one, so Antonio moved them to the new tiles and **remade them**, with new puzzles that use everything the game can do now. Levels 4 and 5 got prettier too.
 
-Level 4 has a new barrier and a button, so new players can try them once in a safe place before level 5.
+Level 4 also has a barrier and a button in a safe spot, so you can try them out calmly before level 5 puts them to the test.
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/fifthpost/Devlog3.png' | relative_url }}" width="1600" height="1200"
@@ -60,10 +58,10 @@ Level 4 has a new barrier and a button, so new players can try them once in a sa
 
 ## Level 6
 
-Level 6 is done and appears in the level select. Like level 5, it starts with **both color wheels** unlocked. It has two details we like:
+Level 6 is ready and waiting in the level select. Like level 5, you start it with **both color wheels**. Look out for two details we love:
 
-- A **chameleon made of blocks** with its mirror image, and their tongues are a chain of moving platforms, each one of a different color.
-- A **chameleon carved in stone** in the scenery.
+- A **chameleon made of blocks** facing its mirror image, with tongues made of moving platforms, each one of a different color.
+- A **chameleon carved in stone**, hiding in the scenery.
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/fifthpost/Devlog4.png' | relative_url }}" width="1600" height="1200"
@@ -72,6 +70,8 @@ Level 6 is done and appears in the level select. Like level 5, it starts with **
 </figure>
 
 ## Two more drawings
+
+Because we could not choose:
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/fifthpost/Devlog5.png' | relative_url }}" width="1600" height="1200"
@@ -85,11 +85,13 @@ Level 6 is done and appears in the level select. Like level 5, it starts with **
   <figcaption><strong>Bonus.</strong> A lemon and its Larry keychain.</figcaption>
 </figure>
 
-## What is still missing
+## What comes next
 
 - Levels 7 and 8.
-- Putting the frog and the snake in more levels and teaching each one in a safe place first.
-- Deciding how the two colors of the frog behave under a filter.
-- The tileset in orange, green and violet.
-- The fight with the chameleon.
+- More frogs and snakes in the levels, each one introduced somewhere safe first.
+- Deciding what the two colors of the frog do under a color filter.
+- The tiles in orange, green and violet.
+- The fight with the chameleon. Gulp.
 - Finishing Larry's shine in the main menu.
+
+See you in the next devlog!

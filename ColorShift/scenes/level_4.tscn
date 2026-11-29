@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bplvxvjtyj0el" path="res://scenes/frog.tscn" id="20_3oae0"]
 [ext_resource type="PackedScene" path="res://scenes/collectable_carrot.tscn" id="20_a51ki"]
 [ext_resource type="PackedScene" uid="uid://d0f6nxim5pt6p" path="res://scenes/snake.tscn" id="21_a51ki"]
+[ext_resource type="Script" path="res://scripts/level_dialogue_trigger.gd" id="21_dialogue"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i46ye"]
 resource_name = "Tileset - 4 colors"
@@ -5828,3 +5829,7 @@ position = Vector2(-104, -622)
 
 [node name="Marker2D2" type="Marker2D" parent="." unique_id=1800873982]
 position = Vector2(-375, -621)
+
+[node name="DialogueTrigger" type="Node" parent="." unique_id=1148592317]
+script = ExtResource("21_dialogue")
+entry_timeline = "second_wheel"

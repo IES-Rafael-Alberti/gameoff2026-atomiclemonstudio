@@ -4,7 +4,7 @@ For generations, ChromaVale shone with joy and color under King Croquet Lion V. 
 [background arg="#292929ff" fade="0.5"]
 join larry center
 Larry is a small, sharp-eared rabbit knight of ChromaVale who guards the sunlit kingdom in peaceful times, the quiet heroine our story is about to follow.
-[wait time="1.5"]
+[wait time="1.5" skippable="true"]
 leave --All--
 [background arg="res://assets/dialogues/castle_in_color.png" fade="1.0"]
 join Bechamel (Default) right
@@ -12,11 +12,11 @@ join Bechamel (Default) right
 Bechamel: How wonderfully quiet ChromaVale becomes once I pocket all the color! A gray world is terribly dull... and entirely mine.
 leave --All--
 [background arg="res://assets/dialogues/bechamel_stealing_colors.png" fade="0.0"]
-[wait time="2.0"]
+[wait time="1.7" skippable="true"]
 [background arg="res://assets/dialogues/bechamel_in_the_castle.png" fade="0.0"]
-[wait time="2.0"]
+[wait time="1.7" skippable="true"]
 [background arg="res://assets/level-selection/select-lvl1.png" fade="0.0"]
-[wait time="2.5"]
+[wait time="2.0" skippable="true"]
 join larry (Sad) center
 [style name="dialogue_style_larry"]
 larry (Sad): Oh no, is Bechamel the Sixth, he's taking all the light from the realm!

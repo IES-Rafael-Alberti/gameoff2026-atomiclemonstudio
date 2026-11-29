@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bp0vkbeq7vkbh"
-path="res://.godot/imported/larry_angry_bocadillo.png-e3a8820e7a8b0ddc495afb0ca6d9701c.ctex"
+uid="uid://chxtpviorlrye"
+path="res://.godot/imported/larry_angry_bocadillo.PNG-f1eeb3e5bbb5604a98d033a50be9a5d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/dialogues/larry_angry_bocadillo.png"
-dest_files=["res://.godot/imported/larry_angry_bocadillo.png-e3a8820e7a8b0ddc495afb0ca6d9701c.ctex"]
+source_file="res://assets/dialogues/larry_angry_bocadillo.PNG"
+dest_files=["res://.godot/imported/larry_angry_bocadillo.PNG-f1eeb3e5bbb5604a98d033a50be9a5d6.ctex"]
 
 [params]
 

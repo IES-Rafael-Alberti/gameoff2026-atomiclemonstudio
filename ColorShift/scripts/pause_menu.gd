@@ -6,6 +6,11 @@ const MenuStyle := preload("res://scripts/menu_style.gd")
 @onready var v_box_container: VBoxContainer = $PanelContainer/VBoxContainer
 
 func _ready() -> void:
+	# Render above level sidebars (80), Dialogic (85), and screen transitions (90).
+	var parent_canvas := get_parent() as CanvasLayer
+	if parent_canvas != null and parent_canvas.layer < 95:
+		parent_canvas.layer = 95
+
 	theme = MenuStyle.get_theme()
 	options_menu.back_requested.connect(_on_options_back_requested)
 	$PanelContainer.add_theme_stylebox_override("panel", MenuStyle.get_panel_box(MenuStyle.PAUSE_PANEL))
