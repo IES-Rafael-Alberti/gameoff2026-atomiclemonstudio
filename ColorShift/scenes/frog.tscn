@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dcdj7dabe2j0y" path="res://scripts/frog_state_machine.gd" id="1_hdff1"]
 [ext_resource type="Texture2D" uid="uid://8d8ean5iua6s" path="res://assets/animations/frogjumps.png" id="2_4ygq6"]
-[ext_resource type="Script" uid="uid://d2e5nk6g1txp7" path="res://scripts/frog_state.gd" id="2_anyvr"]
+[ext_resource type="Texture2D" uid="uid://p1k6ohbeie8o" path="res://assets/animations/frog_hit_sheet.png" id="2_r6508"]
 [ext_resource type="Script" uid="uid://do3lco8xteuww" path="res://scripts/frog_walk.gd" id="3_hdff1"]
 [ext_resource type="Script" uid="uid://uuanyuj4e0r0" path="res://scripts/frog_chase.gd" id="4_kbuj8"]
 [ext_resource type="Script" uid="uid://bv2bbir446ex3" path="res://scripts/frog_death.gd" id="5_igvty"]
@@ -23,25 +23,30 @@
 [ext_resource type="AudioStream" uid="uid://coir2rxatp1d1" path="res://bso_colorshift/enemy sounds/FrogAudio - segment 13.mp3" id="21_64dwd"]
 [ext_resource type="AudioStream" uid="uid://cvqu184ycslj4" path="res://bso_colorshift/enemy sounds/FrogAudio - segment 14.mp3" id="22_1gnhd"]
 [ext_resource type="Script" uid="uid://b1orihkumb2ew" path="res://scripts/frog_hitzone.gd" id="23_fgm6k"]
+[ext_resource type="Script" uid="uid://dwtcj3ni8qu4t" path="res://scripts/frog.gd" id="24_frog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pn6cq"]
-size = Vector2(12.666667, 2.666667)
+size = Vector2(12.666667, 10.666667)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5bqyd"]
-atlas = ExtResource("2_4ygq6")
-region = Rect2(128, 128, 128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyg7h"]
+atlas = ExtResource("2_r6508")
+region = Rect2(0, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_i3onm"]
-atlas = ExtResource("2_4ygq6")
+[sub_resource type="AtlasTexture" id="AtlasTexture_gihr1"]
+atlas = ExtResource("2_r6508")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_88ml8"]
+atlas = ExtResource("2_r6508")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56thx"]
+atlas = ExtResource("2_r6508")
 region = Rect2(0, 128, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dx6eh"]
-atlas = ExtResource("2_4ygq6")
-region = Rect2(640, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cm75c"]
-atlas = ExtResource("2_4ygq6")
-region = Rect2(512, 0, 128, 128)
+[sub_resource type="AtlasTexture" id="AtlasTexture_px0kx"]
+atlas = ExtResource("2_r6508")
+region = Rect2(128, 128, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c3muq"]
 atlas = ExtResource("2_4ygq6")
@@ -79,20 +84,23 @@ region = Rect2(128, 128, 128, 128)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5bqyd")
+"texture": SubResource("AtlasTexture_wyg7h")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_i3onm")
+"texture": SubResource("AtlasTexture_gihr1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dx6eh")
+"texture": SubResource("AtlasTexture_88ml8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_cm75c")
+"texture": SubResource("AtlasTexture_56thx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px0kx")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"death",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -128,19 +136,30 @@ animations = [{
 size = Vector2(38, 10.5)
 
 [node name="Frog" type="CharacterBody2D" unique_id=1037461664]
-script = ExtResource("2_anyvr")
+script = ExtResource("24_frog")
+patrulla_modo = 0
+patrulla_distancia = 200.0
+patrulla_inicio = 1
+movimiento_velocidad = 60.0
+deteccion_rango = 300.0
+deteccion_altura = 80.0
+deteccion_velocidad = 65.0
+pisoteo_rebote = 320.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1551042597]
-position = Vector2(3.0000002, 28)
+position = Vector2(3.0000002, 16)
 scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_pn6cq")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1107083952]
 sprite_frames = SubResource("SpriteFrames_85unm")
 animation = &"walk"
+frame = 0
+frame_progress = 0.0
 
-[node name="FrogState" type="Node" parent="." unique_id=1987814727 node_paths=PackedStringArray("frog", "sprite")]
+[node name="FrogState" type="Node" parent="." unique_id=1987814727 node_paths=PackedStringArray("initial_frogstate", "frog", "sprite")]
 script = ExtResource("1_hdff1")
+initial_frogstate = NodePath("FrogWalk")
 frog = NodePath("..")
 sprite = NodePath("../Sprite2D")
 metadata/_custom_type_script = "uid://d2e5nk6g1txp7"
@@ -167,8 +186,18 @@ frog = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 metadata/_custom_type_script = "uid://bv2bbir446ex3"
 
-[node name="Killzone" parent="." unique_id=39644249 instance=ExtResource("7_kbuj8")]
+[node name="Hitzone" type="Node2D" parent="." unique_id=505187128]
+script = ExtResource("23_fgm6k")
+
+[node name="Area2D" type="Area2D" parent="Hitzone" unique_id=1711225020]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitzone/Area2D" unique_id=543323799]
+position = Vector2(3, -11)
+shape = SubResource("RectangleShape2D_tk3ir")
+
+[node name="Killzone" parent="." unique_id=39644249 node_paths=PackedStringArray("hitzone") instance=ExtResource("7_kbuj8")]
 position = Vector2(3, 2)
+hitzone = NodePath("../Hitzone/Area2D")
 
 [node name="Area2D" parent="Killzone" index="0" unique_id=1807469130]
 position = Vector2(0, 7)
@@ -221,15 +250,6 @@ stream = ExtResource("21_64dwd")
 
 [node name="AudioStreamPlayer2D14" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1188574884]
 stream = ExtResource("22_1gnhd")
-
-[node name="Hitzone" type="Node2D" parent="." unique_id=505187128]
-script = ExtResource("23_fgm6k")
-
-[node name="Area2D" type="Area2D" parent="Hitzone" unique_id=1711225020]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitzone/Area2D" unique_id=543323799]
-position = Vector2(3, -11)
-shape = SubResource("RectangleShape2D_tk3ir")
 
 [connection signal="body_entered" from="Hitzone/Area2D" to="Hitzone" method="_on_area_2d_body_entered"]
 

@@ -2,25 +2,28 @@
 extends FrogState
 class_name FrogWalk
 
-@export_group("Movement")
+@export_group("Movimiento (configurar en Frog)")
 @export var move_speed: float = 40.0
 @export var jump_height: float = 300.0
 @export var move_direction: Vector2 = Vector2.LEFT
 
-@export_group("Patrol Limits")
-@export var left_limit: Marker2D
-@export var right_limit: Marker2D
+@export_group("Patrulla (configurar en Frog)")
+@export_enum("Distancia", "Markers") var patrol_mode: int = 0
+@export var patrol_distance: float = 200.0
+@export var left_limit: Node2D
+@export var right_limit: Node2D
 
-@export_group("Detection")
+@export_group("Detección (configurar en Frog)")
 @export var chase_range: float = 150.0
 @export var max_chase_height: float = 100.0
 
 var player: CharacterBody2D
+var patrol_center_x: float = 0.0
 
 
 func enter():
-	
-	sprite = frog.find_child("Sprite2D", true, false) as AnimatedSprite2D
+	if frog:
+		sprite = frog.find_child("Sprite2D", true, false) as AnimatedSprite2D
 	
 	play_animation("walk")
 	setup_hop_animation()
@@ -63,15 +66,32 @@ func physics_update(delta):
 
 	frog.move_and_slide()
 
+	# Si un bloque impide llegar al límite de patrulla, dar la vuelta.
+	# Sin esto la rana empuja eternamente contra la pared y parece pillada.
+	if frog.is_on_wall():
+		move_direction = -move_direction
+		update_sprite_direction()
+
 
 func check_patrol_limits():
-	if not left_limit or not right_limit:
-		return
+	var limite_izquierdo: float
+	var limite_derecho: float
 
-	if frog.global_position.x <= left_limit.global_position.x:
+	if patrol_mode == 0:
+		# Modo Distancia: límites fijos alrededor del punto donde se colocó Frog.
+		limite_izquierdo = patrol_center_x - patrol_distance * 0.5
+		limite_derecho = patrol_center_x + patrol_distance * 0.5
+	else:
+		# Modo Markers: los Marker2D deben estar en el nivel, no dentro de Frog.
+		if not left_limit or not right_limit:
+			return
+		limite_izquierdo = left_limit.global_position.x
+		limite_derecho = right_limit.global_position.x
+
+	if frog.global_position.x <= limite_izquierdo:
 		move_direction = Vector2.RIGHT
 
-	elif frog.global_position.x >= right_limit.global_position.x:
+	elif frog.global_position.x >= limite_derecho:
 		move_direction = Vector2.LEFT
 
 
