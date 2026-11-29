@@ -3,12 +3,14 @@ extends Node2D
 
 @export var effect_duration: float = 1.0
 
+var next_color := "" # Color anunciado por el jefe; vacío = al azar
+
 @onready var sprite := get_node_or_null("Sprite2D") as Sprite2D
 
 
 func _ready() -> void:
 	# Randomly change the actual game color.
-	GameManager.randomize_color()
+	GameManager.randomize_color(next_color)
 
 	if sprite == null:
 		await get_tree().create_timer(effect_duration).timeout

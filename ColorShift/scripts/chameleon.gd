@@ -49,6 +49,9 @@ var can_detect_falls: bool = false
 @onready var sprite: AnimatedSprite2D = $Chameleon
 @onready var attack_point: Marker2D = $AttackPoint
 
+var _next_color := ""
+var _warning := ShaderMaterial.new() # Tiñe lo blanco del jefe con el próximo color
+
 var is_alive: bool = true
 var is_running_sequence: bool = false
 
@@ -81,6 +84,8 @@ var boss_sequence: Array[Dictionary] = [
 
 func _ready() -> void:
 	max_health = health
+	_warning.shader = preload("res://shader/replace_color.gdshader")
+	_warning.set_shader_parameter("tolerance", 0.15)
 	starting_position = global_position
 	sprite.play("idle")
 
@@ -90,6 +95,11 @@ func _ready() -> void:
 	await get_tree().create_timer(fall_detection_start_delay).timeout
 
 	can_detect_falls = true
+
+
+func _process(_delta: float) -> void:
+	var warn := _next_color != "" and sprite.animation == &"cast"
+	sprite.material = _warning if warn else null
 
 
 func _exit_tree() -> void:
@@ -286,6 +296,9 @@ func cast_spell(spell_name: String) -> void:
 
 	var current_token: int = action_token
 
+	_next_color = GameManager.pick_random_color() if spell_name == "platforms_spell" else ""
+	_warning.set_shader_parameter("new_color", ScreenTransition.COLOR_TINTS.get(_next_color, Color.WHITE))
+
 	# Play cast animation.
 	sprite.play("cast")
 
@@ -345,16 +358,17 @@ func spawn_spell(spell_name: String, token: int) -> void:
 
 func spawn_platforms_spell() -> void:
 	if platforms_spell_scene == null:
-		GameManager.randomize_color()
+		GameManager.randomize_color(_next_color)
 		return
 
 	var spell := platforms_spell_scene.instantiate() as Node2D
 
 	if spell == null:
 		push_error("Chameleon: Platforms spell root must be Node2D!")
-		GameManager.randomize_color()
+		GameManager.randomize_color(_next_color)
 		return
 
+	spell.set("next_color", _next_color)
 	_spell_parent().add_child(spell)
 	spell.global_position = attack_point.global_position
 
