@@ -7,7 +7,6 @@ extends Area2D
 
 var color_name: String = "RED"
 
-# Movement configuration.
 var horizontal_movement: bool = false
 var horizontal_direction: float = 1.0
 
@@ -19,7 +18,6 @@ func setup(new_color: String, new_speed: float) -> void:
 	color_name = new_color.to_upper()
 	speed = new_speed
 
-	# Preserve normal downward projectile behaviour.
 	horizontal_movement = false
 
 
@@ -30,6 +28,7 @@ func setup_horizontal(
 ) -> void:
 	color_name = new_color.to_upper()
 	speed = new_speed
+
 	horizontal_movement = true
 	horizontal_direction = signf(direction)
 
@@ -47,10 +46,8 @@ func _physics_process(delta: float) -> void:
 	if horizontal_movement:
 		global_position.x += horizontal_direction * speed * delta
 	else:
-		# Original downward projectile movement.
 		global_position.y += speed * delta
 
-	# Remove projectiles once they leave the visible screen.
 	var screen_position: Vector2 = (
 		get_viewport().get_canvas_transform() * global_position
 	)
@@ -80,6 +77,8 @@ func _update_color() -> void:
 	collision.set_deferred("disabled", should_hide)
 
 	match color_name:
+		"GREY":
+			sprite.modulate = Color.GRAY
 		"RED":
 			sprite.modulate = Color.RED
 		"BLUE":
@@ -93,7 +92,7 @@ func _update_color() -> void:
 		"GREEN":
 			sprite.modulate = Color.GREEN
 		_:
-			sprite.modulate = Color.GRAY
+			sprite.modulate = Color.WHITE
 
 
 func _on_body_entered(body: Node2D) -> void:
