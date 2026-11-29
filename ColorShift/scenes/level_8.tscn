@@ -33,8 +33,13 @@ position = Vector2(380, -255)
 projectile_scene = ExtResource("9_iynha")
 heatseeker_scene = ExtResource("10_r51xj")
 platforms_spell_scene = ExtResource("5_r51xj")
+gravity = 200.0
+projectile_speed = 150.0
+projectile_line_interval = 2.8
 horizontal_wall_count = 1
 horizontal_wall_speed = 150.0
+horizontal_wall_gap_height = 126.0
+horizontal_wall_even_column_height = 126.0
 
 [node name="Key" parent="." unique_id=2020584789 instance=ExtResource("2_gi7hc")]
 
