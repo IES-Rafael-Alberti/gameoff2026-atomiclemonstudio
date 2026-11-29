@@ -10,6 +10,15 @@ func enter():
 	# Detener completamente el movimiento.
 	frog.velocity = Vector2.ZERO
 
+	# El pisotón ya mató a la rana: desactivar su zona letal para que
+	# no siga matando al jugador mientras se reproduce la animación.
+	var killzone: Node = frog.get_node_or_null("Killzone")
+	if killzone:
+		var area := killzone.get_node_or_null("Area2D") as Area2D
+		if area:
+			area.set_deferred("monitoring", false)
+			area.set_deferred("monitorable", false)
+
 	# Evitar que la rana siga interactuando.
 	frog.set_physics_process(false)
 

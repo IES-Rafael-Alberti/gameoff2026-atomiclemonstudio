@@ -43,9 +43,7 @@ func _exit_tree() -> void:
 		_disconnect_dialogue_signals()
 		if Dialogic.Styles.has_active_layout_node():
 			var layout := Dialogic.Styles.get_layout_node()
-			if layout.get_parent() != null:
-				layout.get_parent().remove_child(layout)
-			layout.queue_free()
+			layout.queue_free() # sin remove_child: la raíz puede estar quitando la escena
 		var old_timeline := Dialogic.current_timeline
 		Dialogic.current_timeline = null
 		Dialogic.clear()
