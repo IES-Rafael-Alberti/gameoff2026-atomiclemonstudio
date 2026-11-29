@@ -71,7 +71,7 @@ func _update_color() -> void:
 
 	var should_hide: bool = active_color == color_name
 
-	visible = not should_hide
+	modulate.a = 0.3 if should_hide else 1.0 # translúcido en tu color para verlo venir
 
 	set_deferred("monitoring", not should_hide)
 	collision.set_deferred("disabled", should_hide)
