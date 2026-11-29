@@ -224,6 +224,7 @@ func hurt_player(player: Node, amount: int) -> void:
 		player.get_node("StateMachine").change_state("deathstate")
 	else:
 		lives_changed.emit(lives)
+		MusicAndSounds.play_crunch()
 
 func collect_carrot(collectable_id: String) -> bool:
 	if is_collectable_collected(collectable_id):
