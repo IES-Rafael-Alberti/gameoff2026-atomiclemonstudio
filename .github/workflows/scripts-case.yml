@@ -1,0 +1,29 @@
+name: Lowercase folders
+
+# Falla si vuelven las carpetas Scripts/ o Scenes/ (la exportación web en Linux distingue mayúsculas)
+on:
+  pull_request: # PR abierta o actualizada hacia develop/main
+    branches: [develop, main]
+  push: # cualquier cambio en la rama: commit directo, merge, PR mergeada o force push
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  folder-case:
+    name: No Scripts/ or Scenes/ paths
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Look for uppercase folders
+        run: |
+          bad="$(git ls-files | grep -E '/(Scripts|Scenes)/'; git grep -n -E 'res://(Scripts|Scenes)/' || true)"
+          if [ -n "$bad" ]; then
+            echo "$bad"
+            echo "::error::Move these files to scripts/ or scenes/ and use res://scripts/ and res://scenes/. The web export runs on Linux, which is case-sensitive."
+            exit 1
+          fi
+          echo "No uppercase Scripts/ or Scenes/ paths."
