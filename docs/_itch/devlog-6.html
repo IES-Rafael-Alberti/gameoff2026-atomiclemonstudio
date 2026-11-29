@@ -1,0 +1,80 @@
+<!--
+  itch.io version of docs/_posts/2026-11-29-devlog-6-the-chameleon-fights-back.markdown
+  (folders starting with "_" are not published by Jekyll).
+
+  Title:   Devlog 6: the chameleon fights back
+  Summary: The story of Béchamel the Sixth, the fight against him with carrots as lives, levels in 16:9, how-to-play tips, the frog and the snake finished and new backgrounds.
+  Cover:   docs/assets/img/devlog/sixthpost/bechamel-steals-the-color.png
+
+  How to publish: merge to main first, so the images and links below are live.
+  Then on itch.io create a new devlog, switch the editor to HTML and paste
+  everything between BEGIN and END. If itch.io drops an image, upload it with
+  the image button of the toolbar from docs/assets/img/devlog/sixthpost/.
+-->
+<!-- BEGIN -->
+<h2>What these days were about</h2>
+<p>In the <a href="https://ies-rafael-alberti.github.io/gameoff2026-atomiclemonstudio/dev-log/2026/11/27/devlog-5-the-game-gets-dressed-up.html">fifth devlog</a> the game got dressed up. These three days were about <strong>the end of the game</strong>: the story now has a villain with a name, and that villain has a fight. Around it, the levels got wider, the first level teaches how to play, and the enemies and the backgrounds are finished. This is the last devlog before the release.</p>
+
+<h2>The story</h2>
+<p>The game now opens with a short story, told with illustrations and dialogue boxes. The kingdom of <strong>ChromaVale</strong> lived in color under King Croquet Lion V. When he died, his son <strong>Béchamel the Sixth</strong>, the chameleon, took the crown and drained every color from the realm.</p>
+<p><img src="https://ies-rafael-alberti.github.io/gameoff2026-atomiclemonstudio/assets/img/devlog/sixthpost/bechamel-steals-the-color.png" alt="A grey forest and a dark castle on a green hill. On top of the castle wall, a small green chameleon with a crown, a white cape and a paintbrush looks over the realm."></p>
+<p><em><strong>Béchamel the Sixth.</strong> A grey world is terribly dull, and entirely his.</em></p>
+<p>Larry, a rabbit knight of ChromaVale, finds a visor that Béchamel left behind. It has a wheel with three colored lenses, and turning it changes the world. That visor is the color wheel of the game.</p>
+<p><img src="https://ies-rafael-alberti.github.io/gameoff2026-atomiclemonstudio/assets/img/devlog/sixthpost/larry-finds-the-visor.png" alt="Larry, a white rabbit in a blue dress, looks surprised at a small black visor with wings that rests on a stone column in a dark forest."></p>
+<p><em><strong>The visor.</strong> Found on a column in the forest.</em></p>
+<p><img src="https://ies-rafael-alberti.github.io/gameoff2026-atomiclemonstudio/assets/img/devlog/sixthpost/larry-uses-the-visor.png" alt="Larry looks through the visor, and a cone of blue light paints the grey trees in front of the rabbit."></p>
+<p><em><strong>The first color.</strong> Wherever the visor looks, the color comes back.</em></p>
+<p>Gunter gave the characters <strong>moods</strong> in the dialogues, so Larry and Béchamel can look sad or angry while they talk.</p>
+
+<h2>The fight with Béchamel</h2>
+<p>The BOSS card of the level select now opens the fight. Joel built Béchamel's attacks and his health bar, and we spent the weekend tuning them until the fight felt fair:</p>
+<ul>
+  <li><strong>Rain of projectiles:</strong> lines of colored projectiles fall from the top, each one with a gap right above a platform.</li>
+  <li><strong>Walls:</strong> columns of projectiles cross the screen from the sides, with a gap at the height of one platform.</li>
+  <li><strong>Heatseeker:</strong> a projectile that follows Larry. It is always born in a color you are not using, so changing to its color makes it vanish.</li>
+  <li><strong>Color spell:</strong> Béchamel changes the color of the world. Before casting it, his white parts take the color that is coming and flash, so you can prepare.</li>
+</ul>
+<p>Projectiles of the color you are using cannot hurt you, and they are <strong>see-through</strong> instead of invisible, so you see them coming before you change color.</p>
+<p>To hurt Béchamel there is a <strong>button that only works in red</strong>. It removes the row of blocks under Béchamel, who falls, takes a hit and jumps back up. The button needs less time to recharge after every hit, and the attacks get <strong>faster</strong> as Béchamel loses health. During the fight the color wheels also recharge in half the time.</p>
+
+<h2>Carrots are lives</h2>
+<p>The carrots finally have a use beyond the counter. In the fight, <strong>every carrot you collected is one life</strong>: a hit eats a carrot, you hear a crunch, and Larry flashes red and cannot be hurt for a second. The carrot counter stays on screen with the carrots you have left. With no carrots, the next hit sends you back to the start of the fight.</p>
+<p>The carrots also got a new sound when you pick them up. In Antonio's words, the old one sounded like a hospital.</p>
+
+<h2>Levels in 16:9</h2>
+<p>The levels are still played in a 4:3 space, but now they fill a 16:9 screen. The game sits in the middle between two <strong>side bars</strong> drawn by Lorena, and the two color wheels sit half hidden on the edges, turned outwards so the active color is easy to read.</p>
+<p>The level select is 16:9 too: one row of four cards, with arrows on both sides to turn the page. Level 7 and the BOSS card are in it. The options, controls and pause menus have their own panel art, and the game uses the ColorShift logo as its icon.</p>
+
+<h2>Learning to play</h2>
+<p>The first level now explains the basics: the first room shows how to move and change color, and the second one how to jump. These tips, and the messages of keys and doors, show <strong>the key or button you are really using</strong>, on the keyboard or on a gamepad. The pixel fonts of the menus gave way to <strong>DynaPuff</strong>, a rounder font, and now every text of the game uses it.</p>
+<p>Larry's beam of light in the main menu is finished: yellow, red and blue slide down it and blend into each other.</p>
+
+<h2>Jumps</h2>
+<p>Antonio fixed the jump on <strong>moving platforms</strong>, which pushed Larry too far to the side. The horizontal jump is back to the earlier version, and the short jump, which worked well, stays.</p>
+
+<h2>The frog and the snake, finished</h2>
+<p>Antonio finished both enemies, and both can now be <strong>stomped</strong>:</p>
+<ul>
+  <li><strong>Frog:</strong> it patrols, turns around when it meets a wall, and you cannot walk through it anymore. Jumping on it defeats it, and Larry bounces off.</li>
+  <li><strong>Snake:</strong> it no longer moves up and down. It patrols from side to side and goes after Larry when Larry comes close. Jumping on it leaves it stunned for a moment, with stars over its head.</li>
+</ul>
+<p><img src="https://ies-rafael-alberti.github.io/gameoff2026-atomiclemonstudio/assets/img/devlog/sixthpost/snake-stun.png" alt="Spritesheet of the green snake stunned: eight frames in a row with its eyes closed and yellow stars turning over its head."></p>
+<p><em><strong>Snake, stunned.</strong> 8 frames of 128×128 px, 1024×128 px.</em></p>
+
+<h2>Backgrounds</h2>
+<p>Gloria decorated the backgrounds of levels 1 to 5, and has now finished the backgrounds and decoration of <strong>all the levels</strong>, plus options for the castle where the fight with Béchamel happens.</p>
+<p><img src="https://ies-rafael-alberti.github.io/gameoff2026-atomiclemonstudio/assets/img/devlog/sixthpost/boss-castle-background.png" alt="A grey pixel art castle with pointed roofs and a wooden door, on a dark green hill, under a white sky with clouds."></p>
+<p><em><strong>Béchamel's castle.</strong> Still without its colors.</em></p>
+
+<h2>Behind the scenes</h2>
+<p>The web version of the game is built on Linux, where <code>Scripts</code> and <code>scripts</code> are two different folders. Files kept ending up in the wrong one and broke the build, so now a check runs on every change to the main branches and fails if it happens again.</p>
+
+<h2>Before the release</h2>
+<ul>
+  <li>Bringing the fight with Béchamel, the finished frog and snake and the new backgrounds into the main version of the game.</li>
+  <li>Playing the fight many times to balance it.</li>
+  <li>Publishing the release on itch.io, with one last devlog.</li>
+</ul>
+
+<p>All our devlogs, with the spritesheets at full size, are on <a href="https://ies-rafael-alberti.github.io/gameoff2026-atomiclemonstudio/dev-log/">our website</a>.</p>
+<!-- END -->
