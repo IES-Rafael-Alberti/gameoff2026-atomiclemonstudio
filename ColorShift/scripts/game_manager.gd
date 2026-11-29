@@ -33,6 +33,7 @@ const number_of_carrots: int = 10
 var carrots_picked: int = 0
 signal carrot_collected
 var lives: int = 0 # zanahorias que se gastan como vidas en el jefe
+signal lives_changed(lives: int)
 var _hurt_cooldown_end: int = 0
 const PROGRESS_SAVE_PATH := "user://collectables.cfg"
 var _collected_collectables: Dictionary = {}
@@ -56,14 +57,10 @@ func configure_for_scene(scene_name: String) -> void:
 	current_level_number = 0
 	shift_cooldown_remaining = 0.0
 	shift_cooldown_changed.emit(shift_cooldown_remaining)
-	if not scene_name.begins_with("level_"):
-		return
-
 	var level_number_text := scene_name.trim_prefix("level_")
-	if not level_number_text.is_valid_int():
-		return
-
-	current_level_number = int(level_number_text)
+	if scene_name.begins_with("level_") and level_number_text.is_valid_int():
+		current_level_number = int(level_number_text)
+	lives_changed.emit(lives)
 
 func can_use_second_wheel() -> bool:
 	return has_second_wheel and (current_level_number == 0 or current_level_number >= 4)
@@ -226,7 +223,7 @@ func hurt_player(player: Node, amount: int) -> void:
 	if lives < 0: # sin zanahorias que gastar
 		player.get_node("StateMachine").change_state("deathstate")
 	else:
-		UIManager.show_message("Carrots left: %d" % lives)
+		lives_changed.emit(lives)
 
 func collect_carrot(collectable_id: String) -> bool:
 	if is_collectable_collected(collectable_id):
