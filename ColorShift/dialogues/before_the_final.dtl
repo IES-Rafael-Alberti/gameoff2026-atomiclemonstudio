@@ -1,0 +1,13 @@
+[background arg="res://assets/dialogues/main_menu_background.png" fade="0.0"]
+join Bechamel (Angry) right
+join larry left
+[style name="dialogue_style_bechamel"]
+Bechamel (Angry): You made it all the way here? How tiresome! I've shifted hues a thousand times, and still you follow, spinning those wheels!
+[style name="dialogue_style_larry"]
+larry (Angry): You stole the very pulse of ChromaVale. No more hiding—give the colors back.
+[style name="dialogue_style_bechamel"]
+Bechamel: Never! As long as I decide what is seen and what vanishes, this kingdom bends to my palette. Let's see your filters survive this!
+[style name="dialogue_style_larry"]
+larry: Every color has its place. Let's finish this.
+update larry (Angry) center [move_time="1.0"]
+update Bechamel (Angry) center [move_time="1.0"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bf3wi0ewaegd8"
-path="res://.godot/imported/larry_sad_bocadillo.png-aed2ff6ca1ce5231c46be07b522996a5.ctex"
+uid="uid://rq2ddderx6kp"
+path="res://.godot/imported/larry_sad_bocadillo.PNG-e9747b1c24182a7f0f3ae4146109606d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/dialogues/larry_sad_bocadillo.png"
-dest_files=["res://.godot/imported/larry_sad_bocadillo.png-aed2ff6ca1ce5231c46be07b522996a5.ctex"]
+source_file="res://assets/dialogues/larry_sad_bocadillo.PNG"
+dest_files=["res://.godot/imported/larry_sad_bocadillo.PNG-e9747b1c24182a7f0f3ae4146109606d.ctex"]
 
 [params]
 

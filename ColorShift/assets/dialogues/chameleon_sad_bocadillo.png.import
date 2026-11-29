@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bodvhuq88luvw"
-path="res://.godot/imported/chameleon_sad_bocadillo.png-47a210291208e8e39eb5397fb9ea96be.ctex"
+uid="uid://bv1q0juvvlqa8"
+path="res://.godot/imported/chameleon_sad_bocadillo.PNG-5f6ca6128688ab4b22f77a00f48de823.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/dialogues/chameleon_sad_bocadillo.png"
-dest_files=["res://.godot/imported/chameleon_sad_bocadillo.png-47a210291208e8e39eb5397fb9ea96be.ctex"]
+source_file="res://assets/dialogues/chameleon_sad_bocadillo.PNG"
+dest_files=["res://.godot/imported/chameleon_sad_bocadillo.PNG-5f6ca6128688ab4b22f77a00f48de823.ctex"]
 
 [params]
 

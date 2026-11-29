@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://djgru4rb23m5i" path="res://assets/general/CIELO (1).png" id="12_s0ibv"]
 [ext_resource type="PackedScene" uid="uid://c0obu48ukrlhs" path="res://scenes/button.tscn" id="13_gxyip"]
 [ext_resource type="PackedScene" path="res://scenes/collectable_carrot.tscn" id="20_a51ki"]
+[ext_resource type="Script" path="res://scripts/level_dialogue_trigger.gd" id="21_dialogue"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i46ye"]
 resource_name = "Tileset - 4 colors"
@@ -5800,3 +5801,7 @@ button_id = 5
 
 [node name="CollectableCarrot" parent="." unique_id=1521293210 instance=ExtResource("20_a51ki")]
 position = Vector2(1232, -304)
+
+[node name="DialogueTrigger" type="Node" parent="." unique_id=1148592317]
+script = ExtResource("21_dialogue")
+entry_timeline = "second_wheel"

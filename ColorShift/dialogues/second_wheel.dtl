@@ -1,0 +1,26 @@
+[background arg="res://assets/dialogues/larry_find_second_wheel.PNG" fade="0.5"]
+[style name="dialogue_style_larry"]
+larry (Default): Another wheel... It's an exact match for the visor.
+[background arg="#2b2b2bff" fade="0.5" wait="true"]
+[wait time="1.0" skippable="true"]
+audio "res://bso_colorshift/change colors/light switch/Light Switch Click On Sfx.wav"
+[wait time="1.0" skippable="true"]
+[background arg="res://assets/dialogues/larry_combining_colors.PNG" fade="0.5"]
+[wait time="1.5"]
+larry: With both lenses overlapping, the colors blend together... Red, yellow, and blue reveal entirely new shades.
+[wait time="1.0"]
+join Bechamel right
+[style name="dialogue_style_bechamel"]
+Bechamel (Angry): What?! Where did you find that second piece? Those combinations were supposed to stay locked away!
+[background arg="res://assets/dialogues/main_menu_background.png" fade="0.5"]
+join larry (Angry) left
+[style name="dialogue_style_larry"]
+larry (Angry): I don't have to rely on a single hue anymore. Now I can mix them to open every path you sealed.
+update Bechamel (Default)
+[style name="dialogue_style_bechamel"]
+Bechamel (Default): Pah! You're just spinning glass at random! Let's see how far those little mixtures get you higher up.
+update Bechamel rightmost [mirrored="true" move_time="1.0"]
+[wait time="1.0" skippable="true"]
+leave Bechamel
+[wait time="1.0" skippable="true"]
+[background arg="#2b2b2bff" fade="1.0" wait="true"]

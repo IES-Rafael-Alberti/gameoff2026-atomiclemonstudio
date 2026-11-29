@@ -1,0 +1,10 @@
+[background arg="res://assets/dialogues/final_battle.png" fade="0.0"]
+join Bechamel (Sad) right
+[style name="dialogue_style_bechamel"]
+Bechamel (Sad): Impossible...! The colors are slipping away... I can't hold onto them!
+leave Bechamel [animation="Instant Out"]
+[style name="dialogue_style_larry"]
+larry (Default): Everything is back where it belongs... ChromaVale can breathe again.
+[wait time="1.0"]
+[clear time="1.0"]
+[background arg="#2b2b2bff" fade="1.0" wait="true"]
