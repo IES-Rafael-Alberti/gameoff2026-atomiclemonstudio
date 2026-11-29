@@ -146,7 +146,7 @@ func get_color_name() -> String:
 # RANDOM COLOR
 # --------------------------------------------------
 
-func randomize_color() -> void:
+func pick_random_color() -> String:
 	var possible_colors: Array[String] = [
 		"GREY",
 		"RED",
@@ -166,9 +166,16 @@ func randomize_color() -> void:
 	possible_colors.erase(get_color_name())
 
 	if possible_colors.is_empty():
-		return
+		return ""
 
-	var selected_color: String = possible_colors.pick_random()
+	return possible_colors.pick_random()
+
+
+func randomize_color(selected_color: String = "") -> void:
+	if selected_color == "":
+		selected_color = pick_random_color()
+	if selected_color == "":
+		return
 
 	match selected_color:
 		"GREY":
