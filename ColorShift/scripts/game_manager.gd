@@ -32,6 +32,11 @@ var color_blind_mode: String = "Normal"
 const number_of_carrots: int = 10
 var carrots_picked: int = 0
 signal carrot_collected
+var lives: int = 0 # zanahorias que se gastan como vidas en el jefe
+signal lives_changed(lives: int)
+var _hurt_cooldown_end: int = 0
+const HURT_TIME := 1.0 # invulnerabilidad tras perder una vida
+var _hurt_flash := ShaderMaterial.new()
 const PROGRESS_SAVE_PATH := "user://collectables.cfg"
 var _collected_collectables: Dictionary = {}
 
@@ -41,6 +46,10 @@ signal button_pressed_signal
 func _ready() -> void:
 	_load_progress()
 	update_color()
+	_hurt_flash.shader = preload("res://shader/replace_color.gdshader") # mismo aviso que BeChamel, en rojo
+	_hurt_flash.set_shader_parameter("tolerance", 0.45)
+	_hurt_flash.set_shader_parameter("flash", 0.5)
+	_hurt_flash.set_shader_parameter("new_color", Color.RED)
 
 func _process(delta: float) -> void:
 	if shift_cooldown_remaining <= 0.0:
@@ -50,17 +59,14 @@ func _process(delta: float) -> void:
 	shift_cooldown_changed.emit(shift_cooldown_remaining)
 
 func configure_for_scene(scene_name: String) -> void:
+	lives = carrots_picked # se recargan al entrar o reintentar
 	current_level_number = 0
 	shift_cooldown_remaining = 0.0
 	shift_cooldown_changed.emit(shift_cooldown_remaining)
-	if not scene_name.begins_with("level_"):
-		return
-
 	var level_number_text := scene_name.trim_prefix("level_")
-	if not level_number_text.is_valid_int():
-		return
-
-	current_level_number = int(level_number_text)
+	if scene_name.begins_with("level_") and level_number_text.is_valid_int():
+		current_level_number = int(level_number_text)
+	lives_changed.emit(lives)
 
 func can_use_second_wheel() -> bool:
 	return has_second_wheel and (current_level_number == 0 or current_level_number >= 4)
@@ -214,6 +220,24 @@ func button_pressed(button_id: int) -> void:
 
 func is_collectable_collected(collectable_id: String) -> bool:
 	return _collected_collectables.has(collectable_id)
+
+func hurt_player(player: Node, amount: int) -> void:
+	if Time.get_ticks_msec() < _hurt_cooldown_end:
+		return
+	_hurt_cooldown_end = Time.get_ticks_msec() + int(HURT_TIME * 1000.0)
+	lives -= amount
+	if lives < 0: # sin zanahorias que gastar
+		player.get_node("StateMachine").change_state("deathstate")
+	else:
+		lives_changed.emit(lives)
+		MusicAndSounds.play_crunch()
+		_flash_hurt(player.get_node("%PlayerSkin"))
+
+func _flash_hurt(skin: CanvasItem) -> void:
+	skin.material = _hurt_flash
+	await get_tree().create_timer(HURT_TIME).timeout
+	if is_instance_valid(skin):
+		skin.material = null
 
 func collect_carrot(collectable_id: String) -> bool:
 	if is_collectable_collected(collectable_id):
