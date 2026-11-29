@@ -85,7 +85,8 @@ var boss_sequence: Array[Dictionary] = [
 func _ready() -> void:
 	max_health = health
 	_warning.shader = preload("res://shader/replace_color.gdshader")
-	_warning.set_shader_parameter("tolerance", 0.15)
+	_warning.set_shader_parameter("tolerance", 0.45)
+	_warning.set_shader_parameter("flash", 0.5)
 	starting_position = global_position
 	sprite.play("idle")
 
