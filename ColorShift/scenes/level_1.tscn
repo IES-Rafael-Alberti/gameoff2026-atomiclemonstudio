@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://x00cpbyy8vu5" path="res://scenes/tilemaps.tscn" id="2_rus8k"]
 [ext_resource type="Script" uid="uid://jrgdgiuhox4p" path="res://scripts/camera_controller.gd" id="3_xfk5q"]
 [ext_resource type="Script" uid="uid://drxi58piaykom" path="res://scripts/checkpoints_level1.gd" id="4_7p6j4"]
-[ext_resource type="Script" uid="uid://5marx5bdhdp8" path="res://scripts/tutorial_level1.gd" id="4_tutorial"]
 [ext_resource type="Texture2D" uid="uid://cgeddsrb444od" path="res://assets/sprites/scenary/Tileset - 4 colors.png" id="4_chwpn"]
+[ext_resource type="Script" uid="uid://5marx5bdhdp8" path="res://scripts/tutorial_level1.gd" id="4_tutorial"]
 [ext_resource type="PackedScene" uid="uid://bqkcdngamp8yw" path="res://scenes/pause_menu.tscn" id="5_6444e"]
 [ext_resource type="Texture2D" uid="uid://d1umgh62arg4y" path="res://assets/sprites/scenary/door.png" id="5_af3po"]
 [ext_resource type="Texture2D" uid="uid://cynsxpl2fgqmg" path="res://assets/general/tilemap_decoration_prove.png" id="6_2cbcq"]
@@ -2624,7 +2624,7 @@ room_offset = Vector2(-512, -384)
 script = ExtResource("4_7p6j4")
 player = NodePath("../Player")
 
-[node name="Tutorial" type="Node" parent="." node_paths=PackedStringArray("camera")]
+[node name="Tutorial" type="Node" parent="." unique_id=1419290451 node_paths=PackedStringArray("camera")]
 script = ExtResource("4_tutorial")
 camera = NodePath("../Camera2D")
 

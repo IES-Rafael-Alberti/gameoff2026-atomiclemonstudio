@@ -77,6 +77,7 @@ var _amulet_tween: Tween
 var _collectable_tween: Tween
 var _current_music: AudioStream = null
 var _pending_music_scene: String = ""
+var _dialogue_music_suppressed := false
 var _player: Node = null
 var _sprite: AnimatedSprite2D = null
 var _walking := false
@@ -226,8 +227,27 @@ func _music_volume_for(stream: AudioStream) -> float:
 	return LEVEL_MUSIC_VOLUME_DB if stream == LEVEL_MUSIC else MENU_MUSIC_VOLUME_DB
 
 
+func set_dialogue_music_suppressed(suppressed: bool) -> void:
+	if _dialogue_music_suppressed == suppressed:
+		return
+	_dialogue_music_suppressed = suppressed
+	if suppressed:
+		_suppress_music()
+	elif not SceneManager.is_transitioning:
+		_sync_music(_current_scene_name())
+
+
+func _suppress_music() -> void:
+	if _music == null or not _music.playing:
+		return
+	_fade_music_to(SILENT_DB, 0.25)
+	_music_tween.tween_callback(_music.stop)
+
+
 func _play_music(next_stream: AudioStream) -> void:
 	if next_stream == null:
+		return
+	if _dialogue_music_suppressed and next_stream == LEVEL_MUSIC:
 		return
 
 	var target_db := _music_volume_for(next_stream)

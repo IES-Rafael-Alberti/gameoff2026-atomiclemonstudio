@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c0obu48ukrlhs" path="res://scenes/button.tscn" id="13_r51xj"]
 [ext_resource type="PackedScene" uid="uid://cvhd3saqxcdej" path="res://scenes/game_manager.tscn" id="15_76cy3"]
 [ext_resource type="PackedScene" uid="uid://df074ylh78ahw" path="res://scenes/color_wheel.tscn" id="15_jpidd"]
+[ext_resource type="Script" path="res://scripts/level_dialogue_trigger.gd" id="16_dialogue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pn6cq"]
 size = Vector2(20, 55.63913)
@@ -87,6 +88,7 @@ position = Vector2(380, -255)
 
 [node name="Button" parent="." unique_id=717267214 node_paths=PackedStringArray("tile_layer") instance=ExtResource("13_r51xj")]
 position = Vector2(0, 48)
+button_color = "RED"
 button_id = 1
 visible_in_all_colors = true
 tile_layer = NodePath("../Tilemaps/TileMapLayer")
@@ -103,6 +105,12 @@ offset_top = -333.0
 offset_right = 4.0
 offset_bottom = -306.0
 max_value = 5.0
+
+[node name="DialogueTrigger" type="Node" parent="." unique_id=1148592318 node_paths=PackedStringArray("boss")]
+script = ExtResource("16_dialogue")
+entry_timeline = "before_the_final"
+boss = NodePath("../BeChamel")
+boss_timeline = "after_the_final"
 
 [editable path="Tilemaps"]
 [editable path="Button"]
