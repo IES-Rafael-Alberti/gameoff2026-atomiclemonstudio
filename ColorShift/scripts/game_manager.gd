@@ -32,6 +32,8 @@ var color_blind_mode: String = "Normal"
 const number_of_carrots: int = 10
 var carrots_picked: int = 0
 signal carrot_collected
+var lives: int = 0 # zanahorias que se gastan como vidas en el jefe
+var _hurt_cooldown_end: int = 0
 const PROGRESS_SAVE_PATH := "user://collectables.cfg"
 var _collected_collectables: Dictionary = {}
 
@@ -50,6 +52,7 @@ func _process(delta: float) -> void:
 	shift_cooldown_changed.emit(shift_cooldown_remaining)
 
 func configure_for_scene(scene_name: String) -> void:
+	lives = carrots_picked # se recargan al entrar o reintentar
 	current_level_number = 0
 	shift_cooldown_remaining = 0.0
 	shift_cooldown_changed.emit(shift_cooldown_remaining)
@@ -215,8 +218,15 @@ func button_pressed(button_id: int) -> void:
 func is_collectable_collected(collectable_id: String) -> bool:
 	return _collected_collectables.has(collectable_id)
 
-func hurt_player(player: Node, _amount: int) -> void:
-	player.get_node("StateMachine").change_state("deathstate")
+func hurt_player(player: Node, amount: int) -> void:
+	if Time.get_ticks_msec() < _hurt_cooldown_end:
+		return
+	_hurt_cooldown_end = Time.get_ticks_msec() + 1000 # 1 s de invulnerabilidad tras un golpe
+	lives -= amount
+	if lives < 0: # sin zanahorias que gastar
+		player.get_node("StateMachine").change_state("deathstate")
+	else:
+		UIManager.show_message("Carrots left: %d" % lives)
 
 func collect_carrot(collectable_id: String) -> bool:
 	if is_collectable_collected(collectable_id):
