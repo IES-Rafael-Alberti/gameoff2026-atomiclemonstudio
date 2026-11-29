@@ -33,7 +33,7 @@ var can_detect_falls: bool = false
 ]
 
 # Heatseeker settings.
-@export var heatseeker_speed: float = 180.0
+@export var heatseeker_speed: float = 150.0
 @export var heatseeker_damage: int = 1
 
 @export var heatseeker_colors: Array[String] = [
