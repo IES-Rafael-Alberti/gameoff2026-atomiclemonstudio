@@ -215,6 +215,9 @@ func button_pressed(button_id: int) -> void:
 func is_collectable_collected(collectable_id: String) -> bool:
 	return _collected_collectables.has(collectable_id)
 
+func hurt_player(player: Node, _amount: int) -> void:
+	player.get_node("StateMachine").change_state("deathstate")
+
 func collect_carrot(collectable_id: String) -> bool:
 	if is_collectable_collected(collectable_id):
 		return false
