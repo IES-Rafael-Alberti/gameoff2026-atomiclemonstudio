@@ -1,11 +1,14 @@
 
 extends Area2D
 
-# Don't change this speed, change the one inside chameleon
+# Don't change this speed, change the one inside chameleon.
 @export var speed: float = 350.0
 @export var damage: int = 1
 
 var color_name: String = "RED"
+
+var horizontal_movement: bool = false
+var horizontal_direction: float = 1.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision: CollisionShape2D = $CollisionShape2D
@@ -14,6 +17,20 @@ var color_name: String = "RED"
 func setup(new_color: String, new_speed: float) -> void:
 	color_name = new_color.to_upper()
 	speed = new_speed
+
+	horizontal_movement = false
+
+
+func setup_horizontal(
+	new_color: String,
+	new_speed: float,
+	direction: float
+) -> void:
+	color_name = new_color.to_upper()
+	speed = new_speed
+
+	horizontal_movement = true
+	horizontal_direction = signf(direction)
 
 
 func _ready() -> void:
@@ -26,18 +43,23 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Projectiles travel downwards.
-	global_position.y += speed * delta
+	if horizontal_movement:
+		global_position.x += horizontal_direction * speed * delta
+	else:
+		global_position.y += speed * delta
 
-	# Remove projectiles once they leave the visible screen.
 	var screen_position: Vector2 = (
 		get_viewport().get_canvas_transform() * global_position
 	)
 
-	var screen_height: float = get_viewport().get_visible_rect().size.y
+	var screen_size: Vector2 = get_viewport().get_visible_rect().size
 
-	if screen_position.y > screen_height + 100.0:
-		queue_free()
+	if horizontal_movement:
+		if screen_position.x < -100.0 or screen_position.x > screen_size.x + 100.0:
+			queue_free()
+	else:
+		if screen_position.y > screen_size.y + 100.0:
+			queue_free()
 
 
 func _on_color_changed(_new_color: String) -> void:
@@ -47,15 +69,16 @@ func _on_color_changed(_new_color: String) -> void:
 func _update_color() -> void:
 	var active_color: String = GameManager.get_color_name().to_upper()
 
-	# A projectile disappears when its colour is the active colour.
 	var should_hide: bool = active_color == color_name
 
-	visible = not should_hide
+	modulate.a = 0.3 if should_hide else 1.0 # translúcido en tu color para verlo venir
 
 	set_deferred("monitoring", not should_hide)
 	collision.set_deferred("disabled", should_hide)
 
 	match color_name:
+		"GREY":
+			sprite.modulate = Color.GRAY
 		"RED":
 			sprite.modulate = Color.RED
 		"BLUE":
@@ -69,15 +92,14 @@ func _update_color() -> void:
 		"GREEN":
 			sprite.modulate = Color.GREEN
 		_:
-			sprite.modulate = Color.GRAY
+			sprite.modulate = Color.WHITE
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 
-	if body.has_method("take_damage"):
-		body.take_damage(damage)
+	GameManager.hurt_player(body, damage)
 
 	queue_free()
 

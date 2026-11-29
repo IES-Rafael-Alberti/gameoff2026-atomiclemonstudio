@@ -8,7 +8,19 @@ func _ready() -> void:
 	visible = false
 	update_label()
 	GameManager.carrot_collected.connect(_on_carrot_collected)
+	GameManager.lives_changed.connect(_on_lives_changed)
 	modulate.a = 0.0
+	_on_lives_changed(GameManager.lives)
+
+
+func _on_lives_changed(lives: int) -> void:
+	var boss := GameManager.current_level_number == 8 # en el jefe se queda fijo con las vidas
+	if visibility_tween and visibility_tween.is_valid():
+		visibility_tween.kill()
+	visible = boss
+	modulate.a = 1.0 if boss else 0.0
+	if boss:
+		label.text = str(lives) + "/" + str(GameManager.carrots_picked)
 
 
 func update_label() -> void:
