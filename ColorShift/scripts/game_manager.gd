@@ -18,7 +18,7 @@ var actual_color: String = "GREY"
 var has_second_wheel: bool = false
 var current_level_number: int = 0
 var shift_cooldown_remaining: float = 0.0
-const BOSS_SHIFT_COOLDOWN := 1.0
+const BOSS_SHIFT_COOLDOWN := 0.5
 signal color_changed(color: String)
 signal shift_cooldown_changed(remaining: float)
 
