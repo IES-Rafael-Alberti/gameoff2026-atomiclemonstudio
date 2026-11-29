@@ -2,7 +2,7 @@ extends SnakeState
 class_name SnakeStun
 
 # Tiempo que la serpiente se queda aturdida tras el pisotón.
-@export var duracion: float = 3.0
+@export var duration: float = 3.0
 
 var tiempo_transcurrido: float = 0.0
 
@@ -10,7 +10,7 @@ var tiempo_transcurrido: float = 0.0
 func enter():
 	if snake:
 		snake.velocity = Vector2.ZERO
-		snake.set("siendo_pisado", true)
+		snake.set("stomped", true)
 
 	tiempo_transcurrido = 0.0
 
@@ -38,6 +38,6 @@ func physics_update(delta):
 
 	tiempo_transcurrido += delta
 
-	if tiempo_transcurrido >= duracion:
-		snake.set("siendo_pisado", false)
+	if tiempo_transcurrido >= duration:
+		snake.set("stomped", false)
 		Transitioned.emit(self, "SnakeWalk")

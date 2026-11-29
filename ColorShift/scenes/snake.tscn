@@ -170,15 +170,16 @@ size = Vector2(74, 12)
 
 [node name="Snake" type="CharacterBody2D" unique_id=820209814]
 script = ExtResource("1_16tbv")
-patrulla_modo = 0
-patrulla_distancia = 200.0
-patrulla_inicio = 1
-movimiento_velocidad = 60.0
-deteccion_rango = 300.0
-deteccion_altura = 80.0
-deteccion_velocidad = 65.0
-pisoteo_rebote = 320.0
-aturdimiento_duracion = 3.0
+patrol_mode = 0
+patrol_distance = 200.0
+patrol_start = 1
+movement_speed = 100.0
+detection_range = 200.0
+detection_height = 80.0
+detection_speed = 180.0
+stomp_bounce = 100.0
+stomp_slide = 280.0
+stun_duration = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=698599160]
 position = Vector2(0, 12)
@@ -196,20 +197,21 @@ sprite = NodePath("../Sprite2D")
 
 [node name="SnakeWalk" type="Node" parent="SnakeState" unique_id=1970647246 node_paths=PackedStringArray("snake", "sprite")]
 script = ExtResource("4_walk")
-move_speed = 60.0
-chase_range = 300.0
+move_speed = 100.0
+chase_range = 200.0
 max_chase_height = 80.0
 snake = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 
 [node name="SnakeChase" type="Node" parent="SnakeState" unique_id=1542113106 node_paths=PackedStringArray("snake", "sprite")]
 script = ExtResource("5_chase")
+chase_speed = 180.0
 snake = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 
 [node name="SnakeStun" type="Node" parent="SnakeState" unique_id=1039495317 node_paths=PackedStringArray("snake", "sprite")]
 script = ExtResource("6_stun")
-duracion = 3.0
+duration = 3.0
 snake = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 

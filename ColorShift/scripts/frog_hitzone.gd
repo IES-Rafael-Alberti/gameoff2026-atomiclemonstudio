@@ -6,9 +6,9 @@ func _on_area_2d_body_entered(body) -> void:
 		return
 
 	var rana: Node = get_parent()
-	if rana.get("siendo_pisado") == true:
+	if rana.get("stomped") == true:
 		return
-	rana.set("siendo_pisado", true)
+	rana.set("stomped", true)
 
 	# Mini salto en el jugador, como al pisar un Goomba.
 	if body is CharacterBody2D:
@@ -18,7 +18,7 @@ func _on_area_2d_body_entered(body) -> void:
 			maquina_jugador.change_state("jumpstate")
 
 		var fuerza: float = 320.0
-		var valor_rebote: Variant = rana.get("pisoteo_rebote")
+		var valor_rebote: Variant = rana.get("stomp_bounce")
 		if valor_rebote != null:
 			fuerza = float(valor_rebote)
 		# Se aplica después del change_state porque JumpState.enter() fija -450.

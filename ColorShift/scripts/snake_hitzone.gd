@@ -1,7 +1,7 @@
 extends Node2D
 
 # Velocidad con la que el jugador resbala fuera del cuerpo tras el pisotón.
-@export var resbale_velocidad: float = 280.0
+@export var slide_speed: float = 280.0
 
 var jugador_encima: CharacterBody2D = null
 
@@ -20,11 +20,11 @@ func _on_area_2d_body_entered(body) -> void:
 
 	# Segunda entrada: el jugador acaba de caer sobre la serpiente aturdida
 	# después del rebote. Lo marcamos para resbalar hacia el borde más cercano.
-	if enemigo.get("siendo_pisado") == true:
+	if enemigo.get("stomped") == true:
 		jugador_encima = body as CharacterBody2D
 		return
 
-	enemigo.set("siendo_pisado", true)
+	enemigo.set("stomped", true)
 
 	# Mini salto en el jugador, como al pisar un Goomba.
 	if body is CharacterBody2D:
@@ -34,7 +34,7 @@ func _on_area_2d_body_entered(body) -> void:
 			maquina_jugador.change_state("jumpstate")
 
 		var fuerza: float = 320.0
-		var valor_rebote: Variant = enemigo.get("pisoteo_rebote")
+		var valor_rebote: Variant = enemigo.get("stomp_bounce")
 		if valor_rebote != null:
 			fuerza = float(valor_rebote)
 		# Se aplica después del change_state porque JumpState.enter() fija -450.
@@ -64,5 +64,5 @@ func _physics_process(delta: float) -> void:
 	var diferencia: float = jugador_encima.global_position.x - enemigo.global_position.x
 	var lado: float = 1.0 if diferencia >= 0.0 else -1.0
 	jugador_encima.move_and_collide(
-		Vector2(lado * resbale_velocidad * delta, 0.0)
+		Vector2(lado * slide_speed * delta, 0.0)
 	)

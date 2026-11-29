@@ -2,20 +2,20 @@
 extends FrogState
 class_name FrogWalk
 
-@export_group("Movimiento (configurar en Frog)")
-@export var move_speed: float = 40.0
+@export_group("Movement (configure in Frog)")
+@export var move_speed: float = 80.0
 @export var jump_height: float = 300.0
 @export var move_direction: Vector2 = Vector2.LEFT
 
-@export_group("Patrulla (configurar en Frog)")
-@export_enum("Distancia", "Markers") var patrol_mode: int = 0
+@export_group("Patrol (configure in Frog)")
+@export_enum("Distance", "Markers") var patrol_mode: int = 0
 @export var patrol_distance: float = 200.0
 @export var left_limit: Node2D
 @export var right_limit: Node2D
 
-@export_group("Detección (configurar en Frog)")
-@export var chase_range: float = 150.0
-@export var max_chase_height: float = 100.0
+@export_group("Detection (configure in Frog)")
+@export var chase_range: float = 200.0
+@export var max_chase_height: float = 80.0
 
 var player: CharacterBody2D
 var patrol_center_x: float = 0.0
@@ -56,7 +56,7 @@ func physics_update(delta):
 	# Comprobar los límites de patrulla.
 	check_patrol_limits()
 
-	# Movimiento horizontal.
+	# Horizontal movement.
 	frog.velocity.x = move_direction.x * move_speed
 
 	# Actualizar orientación.
@@ -78,12 +78,13 @@ func check_patrol_limits():
 	var limite_derecho: float
 
 	if patrol_mode == 0:
-		# Modo Distancia: límites fijos alrededor del punto donde se colocó Frog.
+		# Distance mode: fixed limits around the point where Frog was placed.
 		limite_izquierdo = patrol_center_x - patrol_distance * 0.5
 		limite_derecho = patrol_center_x + patrol_distance * 0.5
 	else:
-		# Modo Markers: los Marker2D deben estar en el nivel, no dentro de Frog.
-		if not left_limit or not right_limit:
+		# Markers mode: without both Marker2D nodes, stop instead of walking off.
+		if not is_instance_valid(left_limit) or not is_instance_valid(right_limit):
+			move_direction = Vector2.ZERO
 			return
 		limite_izquierdo = left_limit.global_position.x
 		limite_derecho = right_limit.global_position.x
@@ -99,20 +100,22 @@ func can_chase_player() -> bool:
 	if not is_instance_valid(player):
 		return false
 
-	# Distancia horizontal.
+	# Horizontal distance.
 	var horizontal_distance = abs(
 		player.global_position.x - frog.global_position.x
 	)
 
-	# Diferencia vertical: positiva si el jugador está encima.
+	# Vertical distance: positive when the player is above the frog.
 	var vertical_distance = frog.global_position.y - player.global_position.y
 
-	# Debe estar dentro del rango horizontal.
+	# Must be inside the horizontal range.
 	if horizontal_distance > chase_range:
 		return false
 
-	# Si está demasiado alto, no lo persigue.
-	if vertical_distance > max_chase_height:
+	# Chase on the same floor or above, never when the player is clearly below.
+	if vertical_distance > maxf(max_chase_height, SAME_LEVEL_TOLERANCE):
+		return false
+	if vertical_distance < -SAME_LEVEL_TOLERANCE:
 		return false
 
 	return true

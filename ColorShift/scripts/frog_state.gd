@@ -4,6 +4,9 @@ class_name FrogState
 
 signal Transitioned(frogstate, new_frogstate_name)
 
+# Player centres this close vertically are treated as being on the same floor.
+const SAME_LEVEL_TOLERANCE := 32.0
+
 @export var frog: CharacterBody2D
 @export var sprite: AnimatedSprite2D
 

@@ -2,7 +2,7 @@
 extends FrogState
 class_name FrogChase
 
-@export var chase_speed: float = 65.0
+@export var chase_speed: float = 130.0
 @export var turn_threshold: float = 12.0
 
 var last_direction: float = 1.0
@@ -65,8 +65,11 @@ func physics_update(delta):
 		Transitioned.emit(self, "FrogWalk")
 		return
 
-	# Comprobar altura máxima.
-	if distance_y > walk_state.max_chase_height:
+	# Same vertical rule as FrogWalk: same floor/above, never clearly below.
+	if distance_y > maxf(walk_state.max_chase_height, SAME_LEVEL_TOLERANCE):
+		Transitioned.emit(self, "FrogWalk")
+		return
+	if distance_y < -SAME_LEVEL_TOLERANCE:
 		Transitioned.emit(self, "FrogWalk")
 		return
 

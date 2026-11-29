@@ -13,12 +13,14 @@
 [ext_resource type="Texture2D" uid="uid://dwjp22u3d21in" path="res://assets/sprites/scenary/Tileset-2222.png" id="9_b8ytw"]
 [ext_resource type="Texture2D" uid="uid://d0mjpltnmfixh" path="res://assets/general/brick_castle.png" id="9_dmmei"]
 [ext_resource type="PackedScene" uid="uid://cgyb2deie6erh" path="res://scenes/key.tscn" id="9_key"]
-[ext_resource type="PackedScene" path="res://scenes/color_wheel.tscn" id="10_wheel"]
+[ext_resource type="PackedScene" uid="uid://df074ylh78ahw" path="res://scenes/color_wheel.tscn" id="10_wheel"]
 [ext_resource type="Texture2D" uid="uid://b7hx52csu2r3t" path="res://assets/general/NUBE (1).png" id="11_q41qf"]
 [ext_resource type="PackedScene" path="res://scenes/moving_platform.tscn" id="12_bee8o"]
 [ext_resource type="Texture2D" uid="uid://djgru4rb23m5i" path="res://assets/general/CIELO (1).png" id="12_s0ibv"]
 [ext_resource type="PackedScene" uid="uid://c0obu48ukrlhs" path="res://scenes/button.tscn" id="13_gxyip"]
+[ext_resource type="PackedScene" uid="uid://bplvxvjtyj0el" path="res://scenes/frog.tscn" id="20_3oae0"]
 [ext_resource type="PackedScene" path="res://scenes/collectable_carrot.tscn" id="20_a51ki"]
+[ext_resource type="PackedScene" uid="uid://d0f6nxim5pt6p" path="res://scenes/snake.tscn" id="21_a51ki"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i46ye"]
 resource_name = "Tileset - 4 colors"
@@ -5800,3 +5802,29 @@ button_id = 5
 
 [node name="CollectableCarrot" parent="." unique_id=1521293210 instance=ExtResource("20_a51ki")]
 position = Vector2(1232, -304)
+
+[node name="Frog" parent="." unique_id=1037461664 instance=ExtResource("20_3oae0")]
+position = Vector2(-453, 321)
+
+[node name="Frog2" parent="." unique_id=2101340710 instance=ExtResource("20_3oae0")]
+position = Vector2(1480, 321)
+patrol_distance = 270.0
+patrol_start = 0
+
+[node name="Frog3" parent="." unique_id=101956565 instance=ExtResource("20_3oae0")]
+position = Vector2(572, 321)
+patrol_distance = 280.0
+
+[node name="Snake" parent="." unique_id=820209814 instance=ExtResource("21_a51ki")]
+position = Vector2(-344, -640)
+patrol_mode = 1
+patrol_left = NodePath("../Marker2D2")
+patrol_right = NodePath("../Marker2D")
+detection_range = 150.0
+detection_height = 0.0
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=845401221]
+position = Vector2(-104, -622)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1800873982]
+position = Vector2(-375, -621)

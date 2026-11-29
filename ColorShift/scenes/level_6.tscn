@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://cgyb2deie6erh" path="res://scenes/key.tscn" id="9_key"]
 [ext_resource type="PackedScene" path="res://scenes/moving_platform.tscn" id="10_lk3oq"]
 [ext_resource type="PackedScene" uid="uid://c0obu48ukrlhs" path="res://scenes/button.tscn" id="15_hrd5w"]
-[ext_resource type="PackedScene" uid="uid://bplvxvjtyj0el" path="res://scenes/frog.tscn" id="16_5fwrv"]
 [ext_resource type="PackedScene" uid="uid://d0f6nxim5pt6p" path="res://scenes/snake.tscn" id="17_e3utc"]
 [ext_resource type="PackedScene" path="res://scenes/collectable_carrot.tscn" id="20_a51ki"]
 [ext_resource type="Script" uid="uid://vmsog1ime7sn" path="res://scripts/level_6.gd" id="21_level6"]
@@ -2811,19 +2810,21 @@ position = Vector2(559, -784)
 button_color = "GREEN"
 button_id = 5
 
-[node name="Frog" parent="." unique_id=1037461664 instance=ExtResource("16_5fwrv")]
-position = Vector2(1474, 321)
-patrulla_distancia = 800.0
-patrulla_inicio = 0
-movimiento_velocidad = 80.0
-deteccion_velocidad = 130.0
-pisoteo_rebote = 250.0
-
 [node name="Snake" parent="." unique_id=820209814 instance=ExtResource("17_e3utc")]
 position = Vector2(-1452, 321)
-patrulla_distancia = 800.0
-movimiento_velocidad = 100.0
-deteccion_rango = 200.0
-deteccion_velocidad = 180.0
-pisoteo_rebote = 100.0
-pisoteo_resbale = 280.0
+patrol_distance = 1200.0
+
+[node name="Snake2" parent="." unique_id=1472570712 instance=ExtResource("17_e3utc")]
+position = Vector2(1455, 321)
+patrol_distance = 1100.0
+patrol_start = 0
+
+[node name="Snake3" parent="." unique_id=451401797 instance=ExtResource("17_e3utc")]
+position = Vector2(1468, -447)
+patrol_distance = 1000.0
+patrol_start = 0
+
+[node name="Snake4" parent="." unique_id=1921562011 instance=ExtResource("17_e3utc")]
+position = Vector2(-588, -447)
+patrol_distance = 800.0
+patrol_start = 0

@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var hitzone: Area2D
-@export var margen_pison: float = 20.0
+@export var stomp_margin: float = 20.0
 
 @onready var state_machine: StateMachine = get_node("../../Player/StateMachine")
 
@@ -12,7 +12,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 	# El pisotón ya puso esta bandera antes de que se emitiera esta señal.
 	var rana: Node = get_parent()
-	if rana.get("siendo_pisado") == true:
+	if rana.get("stomped") == true:
 		return
 
 	# Si el jugador viene de arriba, es un pisotón: la rana muere, no él.
@@ -23,7 +23,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if hitbox:
 		y_jugador = hitbox.global_position.y
 
-	if y_jugador < global_position.y - margen_pison:
+	if y_jugador < global_position.y - stomp_margin:
 		return
 
 	if hitzone and hitzone.get_overlapping_bodies().has(body):

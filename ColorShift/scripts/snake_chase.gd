@@ -1,7 +1,7 @@
 extends SnakeState
 class_name SnakeChase
 
-@export var chase_speed: float = 65.0
+@export var chase_speed: float = 180.0
 @export var turn_threshold: float = 12.0
 
 var player: Node2D
@@ -56,8 +56,11 @@ func physics_update(delta):
 		Transitioned.emit(self, "SnakeWalk")
 		return
 
-	# Comprobar altura máxima.
-	if distance_y > walk_state.max_chase_height:
+	# Same vertical rule as SnakeWalk: same floor/above, never clearly below.
+	if distance_y > maxf(walk_state.max_chase_height, SAME_LEVEL_TOLERANCE):
+		Transitioned.emit(self, "SnakeWalk")
+		return
+	if distance_y < -SAME_LEVEL_TOLERANCE:
 		Transitioned.emit(self, "SnakeWalk")
 		return
 
