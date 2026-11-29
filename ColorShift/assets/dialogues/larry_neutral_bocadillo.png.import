@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ytxdt582px3d"
-path="res://.godot/imported/larry_neutral_bocadillo.PNG-43698d2011639dd2aa6f45e8924f8ef6.ctex"
+path="res://.godot/imported/larry_neutral_bocadillo.png-d294cb3a0358259d329137a00b350834.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/dialogues/larry_neutral_bocadillo.PNG"
-dest_files=["res://.godot/imported/larry_neutral_bocadillo.PNG-43698d2011639dd2aa6f45e8924f8ef6.ctex"]
+source_file="res://assets/dialogues/larry_neutral_bocadillo.png"
+dest_files=["res://.godot/imported/larry_neutral_bocadillo.png-d294cb3a0358259d329137a00b350834.ctex"]
 
 [params]
 
