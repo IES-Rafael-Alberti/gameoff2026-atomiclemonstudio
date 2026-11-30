@@ -4,12 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://bkh106l0foh77" path="res://assets/animations/snake_walk.png" id="1_baghe"]
 [ext_resource type="Texture2D" uid="uid://bo03bxm4rg8cr" path="res://assets/animations/snake_hit_sheet.png" id="2_yc36x"]
 [ext_resource type="Script" uid="uid://85lcr33hr45a" path="res://scripts/snake_state_machine.gd" id="3_fsm"]
+[ext_resource type="Texture2D" uid="uid://lsc0orvclpq7" path="res://assets/animations/snake_confused.png" id="3_uotcb"]
 [ext_resource type="Script" uid="uid://bqg7mg6xj3lv0" path="res://scripts/snake_walk.gd" id="4_walk"]
 [ext_resource type="Script" uid="uid://dc56aoed5lv7s" path="res://scripts/snake_chase.gd" id="5_chase"]
 [ext_resource type="Script" uid="uid://dq7f0eupkq2k6" path="res://scripts/snake_stun.gd" id="6_stun"]
 [ext_resource type="Script" uid="uid://ctee6ra80sjv3" path="res://scripts/snake_hitzone.gd" id="7_hitzone"]
 [ext_resource type="PackedScene" uid="uid://ba0vxb4x3gmbr" path="res://scenes/enemy_killzone.tscn" id="8_killzone"]
-[ext_resource type="Texture2D" uid="uid://d14jw2045exr3" path="res://assets/animations/snake_stun_sheet.png" id="9_stun"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(74, 34)
@@ -34,37 +34,17 @@ region = Rect2(128, 128, 128, 128)
 atlas = ExtResource("2_yc36x")
 region = Rect2(256, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_0"]
-atlas = ExtResource("9_stun")
+[sub_resource type="AtlasTexture" id="AtlasTexture_21w4a"]
+atlas = ExtResource("3_uotcb")
 region = Rect2(0, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_1"]
-atlas = ExtResource("9_stun")
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1qxe"]
+atlas = ExtResource("3_uotcb")
 region = Rect2(128, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_2"]
-atlas = ExtResource("9_stun")
+[sub_resource type="AtlasTexture" id="AtlasTexture_px58k"]
+atlas = ExtResource("3_uotcb")
 region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_3"]
-atlas = ExtResource("9_stun")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_4"]
-atlas = ExtResource("9_stun")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_5"]
-atlas = ExtResource("9_stun")
-region = Rect2(640, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_6"]
-atlas = ExtResource("9_stun")
-region = Rect2(768, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stun_7"]
-atlas = ExtResource("9_stun")
-region = Rect2(896, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_walk_0"]
 atlas = ExtResource("1_baghe")
@@ -114,32 +94,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_0")
+"texture": SubResource("AtlasTexture_21w4a")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_1")
+"texture": SubResource("AtlasTexture_l1qxe")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_stun_7")
+"texture": SubResource("AtlasTexture_px58k")
 }],
 "loop": 1,
 "name": &"stun",
-"speed": 12.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -187,7 +152,8 @@ shape = SubResource("RectangleShape2D_body")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=89505285]
 sprite_frames = SubResource("SpriteFrames_snake")
-animation = &"walk"
+animation = &"stun"
+frame_progress = 0.21375065
 
 [node name="SnakeState" type="Node" parent="." unique_id=1008413017 node_paths=PackedStringArray("initial_snakestate", "snake", "sprite")]
 script = ExtResource("3_fsm")
@@ -197,21 +163,16 @@ sprite = NodePath("../Sprite2D")
 
 [node name="SnakeWalk" type="Node" parent="SnakeState" unique_id=1970647246 node_paths=PackedStringArray("snake", "sprite")]
 script = ExtResource("4_walk")
-move_speed = 100.0
-chase_range = 200.0
-max_chase_height = 80.0
 snake = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 
 [node name="SnakeChase" type="Node" parent="SnakeState" unique_id=1542113106 node_paths=PackedStringArray("snake", "sprite")]
 script = ExtResource("5_chase")
-chase_speed = 180.0
 snake = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 
 [node name="SnakeStun" type="Node" parent="SnakeState" unique_id=1039495317 node_paths=PackedStringArray("snake", "sprite")]
 script = ExtResource("6_stun")
-duration = 3.0
 snake = NodePath("../..")
 sprite = NodePath("../../Sprite2D")
 

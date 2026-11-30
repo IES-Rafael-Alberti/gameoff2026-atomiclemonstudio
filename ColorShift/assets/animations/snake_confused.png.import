@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d14jw2045exr3"
-path="res://.godot/imported/snake_stun_sheet.png-42594c8f04015a229d2d9261fec902e9.ctex"
+uid="uid://lsc0orvclpq7"
+path="res://.godot/imported/snake_confused.png-e97c34687f02b905b2e37410b19eaf68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/animations/snake_stun_sheet.png"
-dest_files=["res://.godot/imported/snake_stun_sheet.png-42594c8f04015a229d2d9261fec902e9.ctex"]
+source_file="res://assets/animations/snake_confused.png"
+dest_files=["res://.godot/imported/snake_confused.png-e97c34687f02b905b2e37410b19eaf68.ctex"]
 
 [params]
 
