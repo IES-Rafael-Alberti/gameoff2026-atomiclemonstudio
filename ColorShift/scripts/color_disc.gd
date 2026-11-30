@@ -117,6 +117,7 @@ func _on_color_changed(_color: String) -> void:
 		_discs[2].visible = true
 		_steps[2] = GameManager.get_wheel_step(2)
 		_show_frame(2, _steps[2] * 2)
+		_slide_in(_discs[2])
 
 	for wheel in _discs:
 		var step := GameManager.get_wheel_step(wheel)
@@ -134,6 +135,15 @@ func _on_color_changed(_color: String) -> void:
 		get_tree().create_timer(ScreenTransition.SWEEP_TIME * 0.5).timeout.connect(
 			_show_frame.bind(wheel, step * 2)
 		)
+
+
+func _slide_in(disc: TextureRect) -> void:
+	disc.position.y = -SIZE
+	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tween.tween_property(disc, "position:y", DISC_Y, 0.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD) # cae como un cartucho
+	tween.tween_property(disc, "position:y", DISC_Y + 6.0, 0.06).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(disc, "position:y", DISC_Y, 0.1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 
 
 func _show_frame(wheel: int, frame: int) -> void:
