@@ -122,7 +122,7 @@ func _make_button(n: int) -> Button:
 	_place_on_card(label, MenuStyle.CARD_TEXT)
 	button.add_child(label)
 
-	if LEVELS.has(n):
+	if LEVELS.has(n) and n <= GameManager.unlocked_level:
 		if n == 1:
 			button.pressed.connect(_on_first_level_pressed)
 		else:

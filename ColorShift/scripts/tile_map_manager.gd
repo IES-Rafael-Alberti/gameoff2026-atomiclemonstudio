@@ -461,6 +461,7 @@ func _handle_interaction(
 			MusicAndSounds.play_door_open()
 			UIManager.show_hint("")
 			print("DOOR ENTERED!")
+			GameManager.complete_level(GameManager.current_level_number)
 			SceneManager.change_scene("level_select")
 		else:
 			UIManager.show_message("You need a key", 1.4)

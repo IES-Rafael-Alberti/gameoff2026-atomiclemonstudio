@@ -40,6 +40,7 @@ var _hurt_flash := ShaderMaterial.new()
 const PROGRESS_SAVE_PATH := "user://collectables.cfg"
 var _collected_collectables: Dictionary = {}
 var _seen_cutscenes := PackedStringArray()
+var unlocked_level: int = 1 # nivel más alto jugable
 
 signal button_pressed_signal
 
@@ -235,6 +236,12 @@ func mark_cutscene_seen(cutscene_name: String) -> void:
 	_seen_cutscenes.append(cutscene_name)
 	_save_progress()
 
+func complete_level(level: int) -> void:
+	if level < 1 or level < unlocked_level:
+		return
+	unlocked_level = level + 1
+	_save_progress()
+
 func hurt_player(player: Node, amount: int) -> void:
 	if Time.get_ticks_msec() < _hurt_cooldown_end:
 		return
@@ -278,6 +285,7 @@ func _load_progress() -> void:
 	carrots_picked = mini(_collected_collectables.size(), number_of_carrots)
 	has_second_wheel = config.get_value("progress", "second_wheel_unlocked", false)
 	_seen_cutscenes = config.get_value("progress", "seen_cutscenes", PackedStringArray())
+	unlocked_level = config.get_value("progress", "unlocked_level", 1)
 
 func _save_progress() -> void:
 	var config := ConfigFile.new()
@@ -292,6 +300,7 @@ func _save_progress() -> void:
 	config.set_value("collectables", "collected", saved_ids)
 	config.set_value("progress", "second_wheel_unlocked", has_second_wheel)
 	config.set_value("progress", "seen_cutscenes", _seen_cutscenes)
+	config.set_value("progress", "unlocked_level", unlocked_level)
 
 	error = config.save(PROGRESS_SAVE_PATH)
 	if error != OK:
