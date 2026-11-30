@@ -39,6 +39,7 @@ const HURT_TIME := 1.0 # invulnerabilidad tras perder una vida
 var _hurt_flash := ShaderMaterial.new()
 const PROGRESS_SAVE_PATH := "user://collectables.cfg"
 var _collected_collectables: Dictionary = {}
+var _seen_cutscenes := PackedStringArray()
 
 signal button_pressed_signal
 
@@ -225,6 +226,15 @@ func is_collectable_collected(collectable_id: String) -> bool:
 func protect_player(seconds: float) -> void:
 	_hurt_cooldown_end = maxi(_hurt_cooldown_end, Time.get_ticks_msec() + int(seconds * 1000.0))
 
+func is_cutscene_seen(cutscene_name: String) -> bool:
+	return _seen_cutscenes.has(cutscene_name)
+
+func mark_cutscene_seen(cutscene_name: String) -> void:
+	if cutscene_name.is_empty() or is_cutscene_seen(cutscene_name):
+		return
+	_seen_cutscenes.append(cutscene_name)
+	_save_progress()
+
 func hurt_player(player: Node, amount: int) -> void:
 	if Time.get_ticks_msec() < _hurt_cooldown_end:
 		return
@@ -267,6 +277,7 @@ func _load_progress() -> void:
 		_collected_collectables[collectable_id] = true
 	carrots_picked = mini(_collected_collectables.size(), number_of_carrots)
 	has_second_wheel = config.get_value("progress", "second_wheel_unlocked", false)
+	_seen_cutscenes = config.get_value("progress", "seen_cutscenes", PackedStringArray())
 
 func _save_progress() -> void:
 	var config := ConfigFile.new()
@@ -280,6 +291,7 @@ func _save_progress() -> void:
 		saved_ids.append(collectable_id)
 	config.set_value("collectables", "collected", saved_ids)
 	config.set_value("progress", "second_wheel_unlocked", has_second_wheel)
+	config.set_value("progress", "seen_cutscenes", _seen_cutscenes)
 
 	error = config.save(PROGRESS_SAVE_PATH)
 	if error != OK:

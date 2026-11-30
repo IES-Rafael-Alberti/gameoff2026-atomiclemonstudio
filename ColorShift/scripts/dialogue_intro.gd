@@ -21,4 +21,5 @@ func _exit_tree() -> void:
 
 
 func _on_timeline_ended() -> void:
+	GameManager.mark_cutscene_seen(TIMELINE)
 	SceneManager.change_scene("level_1")
