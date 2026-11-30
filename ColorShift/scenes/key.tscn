@@ -33,6 +33,7 @@ atlas = ExtResource("3_2222")
 region = Rect2(160.23376, 393.79398, 30.925018, 13.295532)
 
 [node name="Key" type="Node2D" unique_id=2020584789]
+z_index = 4
 script = ExtResource("1_fttkb")
 
 [node name="GreySkin" type="Sprite2D" parent="." unique_id=55809454]

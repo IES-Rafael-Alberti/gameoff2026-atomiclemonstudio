@@ -196,6 +196,7 @@ animations = [{
 size = Vector2(24, 14)
 
 [node name="Button" type="Node2D" unique_id=717267214]
+z_index = 3
 script = ExtResource("1_rhj8v")
 button_color = "GREY"
 

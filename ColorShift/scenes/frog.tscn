@@ -136,6 +136,7 @@ animations = [{
 size = Vector2(38, 10.5)
 
 [node name="Frog" type="CharacterBody2D" unique_id=1037461664]
+z_index = 3
 script = ExtResource("24_frog")
 patrol_mode = 0
 patrol_distance = 200.0
