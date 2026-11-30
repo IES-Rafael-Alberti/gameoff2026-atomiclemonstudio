@@ -18,9 +18,10 @@ func _ready() -> void:
 	_button.theme = MenuStyle.get_theme()
 	_button.custom_minimum_size = MenuStyle.BUTTON_SIZE
 	_button.focus_mode = Control.FOCUS_NONE
-	_button.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, MARGIN)
 	_button.pressed.connect(_skip)
 	add_child(_button)
+	_button.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT, Control.PRESET_MODE_MINSIZE, MARGIN)
+	_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	Dialogic.timeline_ended.connect(queue_free, CONNECT_ONE_SHOT)
 
 
