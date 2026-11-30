@@ -2,6 +2,7 @@ extends CanvasLayer
 
 const MenuStyle := preload("res://scripts/menu_style.gd")
 const MARGIN := 24
+const SIZE := Vector2(160, 48)
 
 var _used := false
 var _button: Button
@@ -14,9 +15,9 @@ func _init() -> void:
 
 func _ready() -> void:
 	_button = Button.new()
-	_button.text = "Skip"
+	_button.text = "Skip >>"
 	_button.theme = MenuStyle.get_theme()
-	_button.custom_minimum_size = MenuStyle.BUTTON_SIZE
+	_button.custom_minimum_size = SIZE
 	_button.focus_mode = Control.FOCUS_NONE
 	_button.pressed.connect(_skip)
 	add_child(_button)
