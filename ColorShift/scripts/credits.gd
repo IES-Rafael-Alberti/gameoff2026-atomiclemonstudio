@@ -5,4 +5,4 @@ func _ready() -> void:
 
 
 func _on_credits_timer_timeout() -> void:
-	get_tree().quit()
+	SceneManager.change_scene("main_menu") # quit() dejaba la web en negro

@@ -12,6 +12,7 @@ var _paused_scene: Node
 var _previous_process_mode: Node.ProcessMode
 var _dialogue_active := false
 var _original_content_size := Vector2i.ZERO
+var _credits_after_dialogue := false
 
 
 func _ready() -> void:
@@ -56,6 +57,7 @@ func _exit_tree() -> void:
 
 func _on_boss_defeated() -> void:
 	if not boss_timeline.is_empty():
+		_credits_after_dialogue = true # guion 3B: tras el diálogo final salen los créditos
 		_start_timeline(boss_timeline)
 
 
@@ -112,3 +114,5 @@ func _on_timeline_ended() -> void:
 	_paused_scene = null
 	_dialogue_active = false
 	MusicAndSounds.set_dialogue_music_suppressed(false)
+	if _credits_after_dialogue:
+		SceneManager.change_scene("credits")

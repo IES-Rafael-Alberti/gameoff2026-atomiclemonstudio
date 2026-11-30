@@ -2,8 +2,7 @@ extends Control
 
 ## Level select shown after finishing a level. Add a level here when its
 ## scene is registered in SceneManager.SCENES; the rest stay locked.
-## The last card (BOSS_SLOT) is reserved for the boss level: add it to LEVELS
-## once its scene is registered.
+## The last card (BOSS_SLOT) is the boss level.
 const LEVELS := {
 	1: "level_1",
 	2: "level_2",
@@ -12,6 +11,7 @@ const LEVELS := {
 	5: "level_5",
 	6: "level_6",
 	7: "level_7",
+	8: "level_8",
 }
 const LEVEL_COUNT := 8
 const BOSS_SLOT := 8

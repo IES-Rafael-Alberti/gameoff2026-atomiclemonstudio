@@ -10,7 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://de5s14wsyossx" path="res://assets/sprites/backgrounds/bg7.PNG" id="8_x8ytl"]
 [ext_resource type="Texture2D" uid="uid://bs818jqb0wqkk" path="res://assets/sprites/backgrounds/bg8.PNG" id="9_tn15s"]
 
-[node name="ParallaxContainer" type="Node2D" unique_id=178089555]
+[node name="ParallaxContainer" type="Control" unique_id=162259127]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_tjwph")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2046271612]
