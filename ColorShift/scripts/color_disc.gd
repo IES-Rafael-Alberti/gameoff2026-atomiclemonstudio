@@ -22,6 +22,7 @@ const MARGIN := 16.0
 # 16:9 screen of the levels; the 1024 px wide game sits in the middle (x 171-1195).
 const LEVEL_CONTENT_SIZE := Vector2i(1366, 768)
 const GAME_WIDTH := 1024.0
+const DISC_Y := (768.0 - SIZE) * 0.5 # centradas en las barras
 
 # Wheel -> TextureRect and wheel -> step currently drawn.
 var _discs: Dictionary = {}
@@ -68,7 +69,7 @@ func _ready() -> void:
 		clip.position.x = bar_width + GAME_WIDTH if wheel == 1 else 0.0
 		clip.size = Vector2(bar_width, LEVEL_CONTENT_SIZE.y)
 		var seam := bar_width + GAME_WIDTH if wheel == 1 else bar_width
-		disc.position = Vector2(seam - clip.position.x - SIZE * 0.5, MARGIN)
+		disc.position = Vector2(seam - clip.position.x - SIZE * 0.5, DISC_Y)
 		clip.add_child(disc)
 		add_child(clip)
 
