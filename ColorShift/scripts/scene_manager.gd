@@ -38,7 +38,7 @@ func _ready() -> void:
 	call_deferred("_configure_starting_scene")
 
 	_fade_layer = CanvasLayer.new()
-	_fade_layer.layer = 100 # above any HUD
+	_fade_layer.layer = 101 # above any HUD
 	add_child(_fade_layer)
 
 	_fade_rect = ColorRect.new()
