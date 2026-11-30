@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dartu4xmy8ky"
-path="res://.godot/imported/fondo castillo nivel 4.png-665e432d185a7cb6f35cb837acaf462b.ctex"
+uid="uid://0ul3lnogcqfc"
+path="res://.godot/imported/p4 fondo joel 1.png-5a31e361dd73d2a68e609be0cbf8ee81.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/general/por si joel se quiere suici/fondo castillo nivel 4.png"
-dest_files=["res://.godot/imported/fondo castillo nivel 4.png-665e432d185a7cb6f35cb837acaf462b.ctex"]
+source_file="res://assets/general/background_options/fondo 1/por capas/p4 fondo joel 1.png"
+dest_files=["res://.godot/imported/p4 fondo joel 1.png-5a31e361dd73d2a68e609be0cbf8ee81.ctex"]
 
 [params]
 

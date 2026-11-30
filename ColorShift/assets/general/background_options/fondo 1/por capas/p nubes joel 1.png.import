@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4a8n2c3o6sla"
-path="res://.godot/imported/p3 fondo joel 2.png-a6644a659674d909fe29abf2c42ba43b.ctex"
+uid="uid://ba1qxd54mbjg5"
+path="res://.godot/imported/p nubes joel 1.png-7205767aedaeaa35a205bc95d7045dc9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/general/por si joel se quiere suici/fondo 2 (castillo)/por capas/p3 fondo joel 2.png"
-dest_files=["res://.godot/imported/p3 fondo joel 2.png-a6644a659674d909fe29abf2c42ba43b.ctex"]
+source_file="res://assets/general/background_options/fondo 1/por capas/p nubes joel 1.png"
+dest_files=["res://.godot/imported/p nubes joel 1.png-7205767aedaeaa35a205bc95d7045dc9.ctex"]
 
 [params]
 

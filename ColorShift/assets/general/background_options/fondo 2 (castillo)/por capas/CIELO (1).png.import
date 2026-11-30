@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbkh5e743cyme"
-path="res://.godot/imported/CIELO (1).png-79dd3c3cb180bd8460270d5dddfbc8ff.ctex"
+uid="uid://b78nsfllk5v2s"
+path="res://.godot/imported/CIELO (1).png-28514c31031c25fd34b1502f723b259f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/general/por si joel se quiere suici/fondo 1/por capas/CIELO (1).png"
-dest_files=["res://.godot/imported/CIELO (1).png-79dd3c3cb180bd8460270d5dddfbc8ff.ctex"]
+source_file="res://assets/general/background_options/fondo 2 (castillo)/por capas/CIELO (1).png"
+dest_files=["res://.godot/imported/CIELO (1).png-28514c31031c25fd34b1502f723b259f.ctex"]
 
 [params]
 

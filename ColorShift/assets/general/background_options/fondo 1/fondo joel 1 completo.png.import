@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8ok344t7m1ai"
-path="res://.godot/imported/bg castillo joel completo.png-4737d97b775f142ce92ec84857cd680b.ctex"
+uid="uid://bs8tf55bsba64"
+path="res://.godot/imported/fondo joel 1 completo.png-6ede71b28bebdc7e514addce2c34472c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/general/por si joel se quiere suici/fondo 2 (castillo)/bg castillo joel completo.png"
-dest_files=["res://.godot/imported/bg castillo joel completo.png-4737d97b775f142ce92ec84857cd680b.ctex"]
+source_file="res://assets/general/background_options/fondo 1/fondo joel 1 completo.png"
+dest_files=["res://.godot/imported/fondo joel 1 completo.png-6ede71b28bebdc7e514addce2c34472c.ctex"]
 
 [params]
 
