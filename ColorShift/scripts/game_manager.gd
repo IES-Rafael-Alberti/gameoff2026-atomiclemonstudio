@@ -62,6 +62,7 @@ func configure_for_scene(scene_name: String) -> void:
 	lives = carrots_picked # se recargan al entrar o reintentar
 	current_level_number = 0
 	shift_cooldown_remaining = 0.0
+	player_has_key = false # la llave no pasa de un nivel a otro
 	shift_cooldown_changed.emit(shift_cooldown_remaining)
 	var level_number_text := scene_name.trim_prefix("level_")
 	if scene_name.begins_with("level_") and level_number_text.is_valid_int():
