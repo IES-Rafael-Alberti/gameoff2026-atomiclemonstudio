@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj03ip8c8qnf8"
-path="res://.godot/imported/jungla-bg-PLANO1y2.png-5de37acb5cdeb7b53b571d9813c4fd16.ctex"
+uid="uid://bea2adr3bhmxd"
+path="res://.godot/imported/tilemap_decoration_prove.png-37cd0d0ec9dc93870cc44277ad5454c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/general/jungla-bg-PLANO1y2.png"
-dest_files=["res://.godot/imported/jungla-bg-PLANO1y2.png-5de37acb5cdeb7b53b571d9813c4fd16.ctex"]
+source_file="res://assets/general/CLEAN BACKGROUND/PLANO 1/tilemap_decoration_prove.png"
+dest_files=["res://.godot/imported/tilemap_decoration_prove.png-37cd0d0ec9dc93870cc44277ad5454c5.ctex"]
 
 [params]
 

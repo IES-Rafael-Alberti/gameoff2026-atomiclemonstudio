@@ -69,6 +69,8 @@ func _is_spike_at(world_position: Vector2) -> bool:
 		# If the layer is hidden or disabled, ignore its spikes completely
 		if not layer.visible or not layer.enabled:
 			continue
+		if layer.tile_set == null or layer.tile_set.get_custom_data_layer_by_name("SPIKE") == -1:
+			continue # capas de decoración: su tileset no tiene pinchos
 
 		var cell := layer.local_to_map(layer.to_local(world_position))
 		var data := layer.get_cell_tile_data(cell)
