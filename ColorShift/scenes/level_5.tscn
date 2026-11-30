@@ -3,10 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://dvyi7y4b1e4jd" path="res://scenes/player.tscn" id="1_bswci"]
 [ext_resource type="Texture2D" uid="uid://cgeddsrb444od" path="res://assets/sprites/scenary/Tileset - 4 colors.png" id="2_0bg5e"]
 [ext_resource type="Texture2D" uid="uid://d1umgh62arg4y" path="res://assets/sprites/scenary/door.png" id="3_fmty4"]
-[ext_resource type="Script" uid="uid://jrgdgiuhox4p" path="res://Scripts/camera_controller.gd" id="3_xfk5q"]
-[ext_resource type="Script" uid="uid://drxi58piaykom" path="res://Scripts/checkpoints_level1.gd" id="4_7p6j4"]
+[ext_resource type="Script" uid="uid://jrgdgiuhox4p" path="res://scripts/camera_controller.gd" id="3_xfk5q"]
+[ext_resource type="Script" uid="uid://drxi58piaykom" path="res://scripts/checkpoints_level1.gd" id="4_7p6j4"]
 [ext_resource type="PackedScene" uid="uid://bqkcdngamp8yw" path="res://scenes/pause_menu.tscn" id="5_6444e"]
-[ext_resource type="Script" uid="uid://bmyeafleghfgc" path="res://Scripts/tile_map_manager.gd" id="6_6wx8f"]
+[ext_resource type="Script" uid="uid://bmyeafleghfgc" path="res://scripts/tile_map_manager.gd" id="6_6wx8f"]
 [ext_resource type="Texture2D" uid="uid://dd7lqglccgobb" path="res://assets/general/CLEAN BACKGROUND/PLANO 2/Last plane clean .png" id="6_gnwwf"]
 [ext_resource type="Texture2D" uid="uid://24k8cjpydiuf" path="res://assets/general/CLEAN BACKGROUND/PLANO 2/jungla_B_PLANOS 5 6 Y 7 (1).png" id="7_vorqn"]
 [ext_resource type="Texture2D" uid="uid://bftn4h5jxrruo" path="res://assets/sprites/scenary/grass1.png" id="7_w8kbg"]
@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://djgru4rb23m5i" path="res://assets/general/CIELO (1).png" id="14_ishhe"]
 [ext_resource type="PackedScene" uid="uid://d0f6nxim5pt6p" path="res://scenes/snake.tscn" id="17_pied6"]
 [ext_resource type="PackedScene" path="res://scenes/collectable_carrot.tscn" id="20_a51ki"]
-[ext_resource type="Script" uid="uid://df5s7pem1xfvm" path="res://Scripts/level_5.gd" id="21_level5"]
+[ext_resource type="Script" uid="uid://df5s7pem1xfvm" path="res://scripts/level_5.gd" id="21_level5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i46ye"]
 resource_name = "Tileset - 4 colors"
