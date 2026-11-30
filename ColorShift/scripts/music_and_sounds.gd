@@ -11,6 +11,7 @@ extends Node
 const MENU_MUSIC := preload("res://bso_colorshift/backgrounds/Underwater/Cleyton RX - Underwater.mp3")
 const LEVEL_MUSIC := preload("res://bso_colorshift/backgrounds/Enchanted Tiki 86/enchanted tiki 86.mp3")
 const JUMP_SOUND := preload("res://bso_colorshift/larry/jump/saltop2/freesound_community-17-salto-p2-100872.mp3")
+const STOMP_BOUNCE_SOUND := preload("res://bso_colorshift/larry/jump/salto03/freesound_community-03-salto-45269.mp3")
 const DEATH_SOUND := preload("res://bso_colorshift/larry/death/human-impact-on-ground-6982/freesound_community-human-impact-on-ground-6982.mp3")
 const WALK_SOUND := preload("res://bso_colorshift/larry/walk/wooland run step/freesound_community-180904-woodland04-run-steps-skip-jump-clip-47486.mp3")
 const MENU_SELECT_SOUND := preload("res://bso_colorshift/menu select/Menu Selection Click.wav")
@@ -41,8 +42,11 @@ const MENU_SELECT_COOLDOWN_MS := 60
 ## The jump sound starts with ~40 ms of silence. Starting at 0.05 s skips it,
 ## so the hit is heard as soon as the button is pressed (0.0 keeps the silence).
 const JUMP_START_OFFSET := 0.05
+## El sonido de rebote tiene silencio al inicio; empezamos un poco más adelante.
+const STOMP_BOUNCE_START_OFFSET := 0.25
 ## Per-sound volume offsets in dB (0 = original volume).
 const JUMP_VOLUME_DB := 0.0
+const STOMP_BOUNCE_VOLUME_DB := 0.0
 const DEATH_VOLUME_DB := 0.0
 const WALK_VOLUME_DB := -15.0
 const MENU_SELECT_VOLUME_DB := 0.0
@@ -64,6 +68,7 @@ const COLLECTABLE_FADE_TIME := 0.12
 
 var _music: AudioStreamPlayer
 var _jump: AudioStreamPlayer
+var _stomp_bounce: AudioStreamPlayer
 var _death: AudioStreamPlayer
 var _walk: AudioStreamPlayer
 var _menu_select: AudioStreamPlayer
@@ -92,6 +97,7 @@ func _ready() -> void:
 
 	_music = _make_player("MusicPlayer", "Music")
 	_jump = _make_player("JumpPlayer", "SFX")
+	_stomp_bounce = _make_player("StompBouncePlayer", "SFX")
 	_death = _make_player("DeathPlayer", "SFX")
 	_walk = _make_player("WalkPlayer", "SFX")
 	_menu_select = _make_player("MenuSelectPlayer", "SFX")
@@ -108,6 +114,7 @@ func _ready() -> void:
 
 	_music.stream = MENU_MUSIC
 	_jump.stream = JUMP_SOUND
+	_stomp_bounce.stream = STOMP_BOUNCE_SOUND
 	_death.stream = DEATH_SOUND
 	_walk.stream = WALK_SOUND
 	_menu_select.stream = MENU_SELECT_SOUND
@@ -119,6 +126,7 @@ func _ready() -> void:
 	_crunch.stream = CRUNCH_SOUND
 
 	_jump.volume_db = JUMP_VOLUME_DB
+	_stomp_bounce.volume_db = STOMP_BOUNCE_VOLUME_DB
 	_death.volume_db = DEATH_VOLUME_DB
 	_walk.volume_db = WALK_VOLUME_DB
 	_menu_select.volume_db = MENU_SELECT_VOLUME_DB
@@ -381,6 +389,11 @@ func _play(player: AudioStreamPlayer, from_position: float = 0.0) -> void:
 		return
 	player.stop()
 	player.play(from_position)
+
+
+## Sonido inmediato al pisar un enemigo y rebotar.
+func play_stomp_bounce() -> void:
+	_play(_stomp_bounce, STOMP_BOUNCE_START_OFFSET)
 
 
 # Gameplay effects. Called from the scripts that trigger each action.

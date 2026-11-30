@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://dq7f0eupkq2k6" path="res://scripts/snake_stun.gd" id="6_stun"]
 [ext_resource type="Script" uid="uid://ctee6ra80sjv3" path="res://scripts/snake_hitzone.gd" id="7_hitzone"]
 [ext_resource type="PackedScene" uid="uid://ba0vxb4x3gmbr" path="res://scenes/enemy_killzone.tscn" id="8_killzone"]
+[ext_resource type="Script" uid="uid://bgltyx86oydlf" path="res://scripts/snake_sound.gd" id="9_sound"]
+[ext_resource type="AudioStream" uid="uid://bo1dwdpgipytq" path="res://bso_colorshift/enemy sounds/tanweraman-snake-rattle-sound-hq-240150.mp3" id="10_rattle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(74, 34)
@@ -191,6 +193,12 @@ hitzone = NodePath("../Hitzone/Area2D")
 
 [node name="Area2D" parent="Killzone" index="0" unique_id=1807469130]
 scale = Vector2(1.95, 0.95)
+
+[node name="Rattle" type="AudioStreamPlayer2D" parent="." unique_id=1744001001]
+stream = ExtResource("10_rattle")
+max_distance = 500.0
+attenuation = 1.5
+script = ExtResource("9_sound")
 
 [connection signal="body_entered" from="Hitzone/Area2D" to="Hitzone" method="_on_area_2d_body_entered"]
 

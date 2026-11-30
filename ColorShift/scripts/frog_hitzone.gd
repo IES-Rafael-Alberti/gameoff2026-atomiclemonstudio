@@ -13,6 +13,7 @@ func _on_area_2d_body_entered(body) -> void:
 	# Mini salto en el jugador, como al pisar un Goomba.
 	if body is CharacterBody2D:
 		var jugador: CharacterBody2D = body
+		MusicAndSounds.play_stomp_bounce()
 		var maquina_jugador: Node = jugador.get_node_or_null("StateMachine")
 		if maquina_jugador and maquina_jugador.has_method("change_state"):
 			maquina_jugador.change_state("jumpstate")
