@@ -222,6 +222,9 @@ func button_pressed(button_id: int) -> void:
 func is_collectable_collected(collectable_id: String) -> bool:
 	return _collected_collectables.has(collectable_id)
 
+func protect_player(seconds: float) -> void:
+	_hurt_cooldown_end = maxi(_hurt_cooldown_end, Time.get_ticks_msec() + int(seconds * 1000.0))
+
 func hurt_player(player: Node, amount: int) -> void:
 	if Time.get_ticks_msec() < _hurt_cooldown_end:
 		return
