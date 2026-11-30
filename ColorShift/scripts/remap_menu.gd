@@ -15,7 +15,6 @@ const ACTION_DISPLAY_NAMES := {
 	"shift_2": "Left color wheel",
 	"interact": "Interact",
 	"pause": "Pause",
-	"teleport_checkpoint": "Teleport to checkpoint",
 }
 
 @onready var action_list: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/ActionList
