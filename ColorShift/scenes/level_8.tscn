@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://jrgdgiuhox4p" path="res://scripts/camera_controller.gd" id="4_3ijp0"]
 [ext_resource type="PackedScene" uid="uid://bnnsuqcgy6y10" path="res://scenes/chameleon_platforms.tscn" id="5_r51xj"]
 [ext_resource type="PackedScene" uid="uid://csr8hkglx2m1f" path="res://scenes/parallax_container_castle.tscn" id="5_snfn4"]
-[ext_resource type="Script" uid="uid://c8eb8ah0xyotr" path="res://scripts/checkpoints_level3.gd" id="6_r51xj"]
 [ext_resource type="PackedScene" uid="uid://bqkcdngamp8yw" path="res://scenes/pause_menu.tscn" id="7_bsx3y"]
 [ext_resource type="Texture2D" uid="uid://bcm410sehqx3q" path="res://assets/general/CLEAN BACKGROUND/PLANO 1/castillio.png" id="8_ws0kp"]
 [ext_resource type="PackedScene" uid="uid://c1bqiljmgkhw7" path="res://scenes/chameleon_projectile.tscn" id="9_iynha"]
@@ -1415,10 +1414,6 @@ size_flags_vertical = 4
 player = NodePath("../../Player")
 camera = NodePath("..")
 layer_speeds = Array[float]([1.0, 1.0, 0.95, 0.9, 1.0])
-
-[node name="Checkpoints" type="Node" parent="." unique_id=1818447788 node_paths=PackedStringArray("player")]
-script = ExtResource("6_r51xj")
-player = NodePath("../Player")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=633604805]
 
