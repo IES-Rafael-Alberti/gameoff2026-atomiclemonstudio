@@ -7,6 +7,7 @@ extends Node
 const CONTENT_SIZE := Vector2i(1366, 768)
 # Above ColorDisc sidebars/wheels (80), below ScreenTransition (90) and Pause_Menu (95).
 const DIALOGUE_CANVAS_LAYER := 85
+const SkipButton := preload("res://scripts/skip_button.gd")
 
 var _paused_scene: Node
 var _previous_process_mode: Node.ProcessMode
@@ -90,6 +91,7 @@ func _start_timeline(timeline: String) -> void:
 	Dialogic.timeline_ended.connect(_on_timeline_ended, CONNECT_ONE_SHOT)
 	if not Dialogic.Styles.style_changed.is_connected(_on_style_changed):
 		Dialogic.Styles.style_changed.connect(_on_style_changed)
+	add_child(SkipButton.new())
 	var layout := Dialogic.start(timeline)
 	_apply_dialogue_layer(layout)
 
