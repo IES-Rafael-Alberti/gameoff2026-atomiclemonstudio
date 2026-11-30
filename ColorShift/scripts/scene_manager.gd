@@ -111,6 +111,10 @@ func reload_scene() -> void:
 	is_transitioning = false
 
 
+func cover_screen() -> void:
+	_fade_rect.modulate.a = 1.0
+
+
 func get_current_scene() -> String:
 	return current_scene_name
 

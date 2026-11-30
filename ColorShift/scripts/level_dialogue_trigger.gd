@@ -118,10 +118,12 @@ func _disconnect_dialogue_signals() -> void:
 func _on_timeline_ended() -> void:
 	_disconnect_dialogue_signals()
 	GameManager.mark_cutscene_seen(_current_timeline)
-	if is_instance_valid(_paused_scene):
-		_paused_scene.process_mode = _previous_process_mode
+	var paused_scene := _paused_scene
 	_paused_scene = null
 	_dialogue_active = false
 	MusicAndSounds.set_dialogue_music_suppressed(false)
 	if _credits_after_dialogue:
+		SceneManager.cover_screen()
 		SceneManager.change_scene("credits")
+	elif is_instance_valid(paused_scene):
+		paused_scene.process_mode = _previous_process_mode
