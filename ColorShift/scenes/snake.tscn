@@ -136,6 +136,7 @@ animations = [{
 size = Vector2(74, 12)
 
 [node name="Snake" type="CharacterBody2D" unique_id=820209814]
+z_index = 3
 script = ExtResource("1_16tbv")
 patrol_mode = 0
 patrol_distance = 200.0
