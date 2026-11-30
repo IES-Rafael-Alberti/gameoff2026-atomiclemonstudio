@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://h6v0bcbxuosq" path="res://assets/general/p2 level 3 jungla.png" id="15_igmy8"]
 [ext_resource type="Texture2D" uid="uid://djgru4rb23m5i" path="res://assets/general/CIELO (1).png" id="16_wdtqu"]
 [ext_resource type="Texture2D" uid="uid://b7hx52csu2r3t" path="res://assets/general/NUBE (1).png" id="17_wdtqu"]
+[ext_resource type="PackedScene" uid="uid://bplvxvjtyj0el" path="res://scenes/frog.tscn" id="19_i6dbo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i46ye"]
 resource_name = "Tileset - 4 colors"
@@ -2731,5 +2732,19 @@ position = Vector2(1307.0001, 9)
 scale = Vector2(0.88654584, 1.0502772)
 texture = ExtResource("17_wdtqu")
 flip_h = true
+
+[node name="Frog" parent="." unique_id=1037461664 instance=ExtResource("19_i6dbo")]
+position = Vector2(454, 320)
+patrol_distance = 550.0
+patrol_start = 0
+
+[node name="Frog2" parent="." unique_id=900964503 instance=ExtResource("19_i6dbo")]
+position = Vector2(572, 320)
+patrol_distance = 230.0
+
+[node name="Frog3" parent="." unique_id=587749967 instance=ExtResource("19_i6dbo")]
+position = Vector2(1384, 321)
+patrol_distance = 265.0
+patrol_start = 0
 
 [editable path="Tilemaps"]

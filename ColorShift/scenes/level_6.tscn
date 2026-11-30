@@ -17,8 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://bea2adr3bhmxd" path="res://assets/general/CLEAN BACKGROUND/PLANO 1/tilemap_decoration_prove.png" id="12_j7y2l"]
 [ext_resource type="Texture2D" uid="uid://bpjvrjs6wmkt0" path="res://assets/general/CLEAN BACKGROUND/PLANO 1/ARBUSTO CASTILLO + LIANAS.png" id="13_adfb8"]
 [ext_resource type="PackedScene" uid="uid://c0obu48ukrlhs" path="res://scenes/button.tscn" id="15_hrd5w"]
+[ext_resource type="PackedScene" uid="uid://d0f6nxim5pt6p" path="res://scenes/snake.tscn" id="17_e3utc"]
 [ext_resource type="PackedScene" path="res://scenes/collectable_carrot.tscn" id="20_a51ki"]
-[ext_resource type="Script" uid="uid://vmsog1ime7sn" path="res://Scripts/level_6.gd" id="21_level6"]
+[ext_resource type="Script" uid="uid://vmsog1ime7sn" path="res://scripts/level_6.gd" id="21_level6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_i46ye"]
 resource_name = "Tileset - 4 colors"
@@ -3729,3 +3730,22 @@ position = Vector2(-559, -1059)
 position = Vector2(559, -784)
 button_color = "GREEN"
 button_id = 5
+
+[node name="Snake" parent="." unique_id=820209814 instance=ExtResource("17_e3utc")]
+position = Vector2(-1452, 321)
+patrol_distance = 1200.0
+
+[node name="Snake2" parent="." unique_id=1472570712 instance=ExtResource("17_e3utc")]
+position = Vector2(1455, 321)
+patrol_distance = 1100.0
+patrol_start = 0
+
+[node name="Snake3" parent="." unique_id=451401797 instance=ExtResource("17_e3utc")]
+position = Vector2(1468, -447)
+patrol_distance = 1000.0
+patrol_start = 0
+
+[node name="Snake4" parent="." unique_id=1921562011 instance=ExtResource("17_e3utc")]
+position = Vector2(-588, -447)
+patrol_distance = 800.0
+patrol_start = 0

@@ -19,6 +19,7 @@ const COLOR_CHANGE_SOUND := preload("res://bso_colorshift/change colors/light sw
 const DOOR_OPEN_SOUND := preload("res://bso_colorshift/extra SFX/dragon-studio-door-opening-397990.mp3")
 const COLLECTABLE_SOUND := preload("res://bso_colorshift/extra SFX/freesound_community-carrotnom-92106.mp3")
 const KEY_COLLECT_SOUND := preload("res://bso_colorshift/extra SFX/litupsubway-key-collect-sfx-522219.mp3")
+const CRUNCH_SOUND := preload("res://assets/sounds/crunch.1.ogg") # Larry se come una zanahoria al perder una vida
 
 ## Scenes that use the level theme. Everything else uses the menu theme.
 const LEVEL_SCENES := ["demo_level", "level_1", "level_2", "level_3", "level_4", "level_5", "level_6"]
@@ -71,12 +72,14 @@ var _color_change: AudioStreamPlayer
 var _door_open: AudioStreamPlayer
 var _collectable: AudioStreamPlayer
 var _key_collect: AudioStreamPlayer
+var _crunch: AudioStreamPlayer
 
 var _music_tween: Tween
 var _amulet_tween: Tween
 var _collectable_tween: Tween
 var _current_music: AudioStream = null
 var _pending_music_scene: String = ""
+var _dialogue_music_suppressed := false
 var _player: Node = null
 var _sprite: AnimatedSprite2D = null
 var _walking := false
@@ -97,6 +100,7 @@ func _ready() -> void:
 	_door_open = _make_player("DoorOpenPlayer", "SFX")
 	_collectable = _make_player("CollectablePlayer", "SFX")
 	_key_collect = _make_player("KeyCollectPlayer", "SFX")
+	_crunch = _make_player("CrunchPlayer", "SFX")
 
 	_make_looping(MENU_MUSIC)
 	_make_looping(LEVEL_MUSIC)
@@ -112,6 +116,7 @@ func _ready() -> void:
 	_door_open.stream = DOOR_OPEN_SOUND
 	_collectable.stream = COLLECTABLE_SOUND
 	_key_collect.stream = KEY_COLLECT_SOUND
+	_crunch.stream = CRUNCH_SOUND
 
 	_jump.volume_db = JUMP_VOLUME_DB
 	_death.volume_db = DEATH_VOLUME_DB
@@ -226,8 +231,27 @@ func _music_volume_for(stream: AudioStream) -> float:
 	return LEVEL_MUSIC_VOLUME_DB if stream == LEVEL_MUSIC else MENU_MUSIC_VOLUME_DB
 
 
+func set_dialogue_music_suppressed(suppressed: bool) -> void:
+	if _dialogue_music_suppressed == suppressed:
+		return
+	_dialogue_music_suppressed = suppressed
+	if suppressed:
+		_suppress_music()
+	elif not SceneManager.is_transitioning:
+		_sync_music(_current_scene_name())
+
+
+func _suppress_music() -> void:
+	if _music == null or not _music.playing:
+		return
+	_fade_music_to(SILENT_DB, 0.25)
+	_music_tween.tween_callback(_music.stop)
+
+
 func _play_music(next_stream: AudioStream) -> void:
 	if next_stream == null:
+		return
+	if _dialogue_music_suppressed and next_stream == LEVEL_MUSIC:
 		return
 
 	var target_db := _music_volume_for(next_stream)
@@ -393,6 +417,10 @@ func _on_collectable_finished() -> void:
 
 func play_key_collect() -> void:
 	_play(_key_collect)
+
+
+func play_crunch() -> void:
+	_play(_crunch)
 
 
 func _start_walking() -> void:
