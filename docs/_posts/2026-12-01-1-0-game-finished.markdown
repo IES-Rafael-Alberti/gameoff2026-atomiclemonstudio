@@ -43,7 +43,7 @@ For weeks, the fight, the enemies and the backgrounds lived in different corners
 
 ## The fight with Béchamel
 
-Before the first projectile flies, Béchamel has a few words for Larry. Gunter wrote the dialogues and drew the scenes, and the characters make faces while they talk. Béchamel's angry face is our favourite.
+Before the first projectile flies, Béchamel has a few words for Larry. Alejandro wrote the dialogues and drew the scenes, and the characters make faces while they talk. Béchamel's angry face is our favourite.
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/finalpost/bechamel-before-the-fight.png' | relative_url }}" width="1111" height="625"
@@ -93,7 +93,7 @@ ColorShift was made in one month for **GitHub Game Off 2026** by Atomic Lemon St
 
 - **Sergio**: producer, programmer
 - **Antonio**: level designer, sound
-- **Alejandro (Gunter)**: programmer, VFX
+- **Alejandro**: programmer, VFX
 - **Joel**: lead designer, programmer
 - **Lorena**: art, marketing
 - **Gloria**: lead artist
