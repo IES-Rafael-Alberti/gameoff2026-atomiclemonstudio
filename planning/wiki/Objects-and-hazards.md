@@ -1,39 +1,40 @@
 # Objects and hazards
 
-How each element of the level behaves ([PRG-7](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/issues/130), [PRG-9](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/issues/145), [PRG-10](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/issues/152)). The general color rules are in [[Mechanics]].
+How each element of a level behaves. The general color rules are in [[Mechanics]].
 
-## Puzzle objects
-| Object | Behavior | Color variants | Interaction |
-|---|---|---|---|
-| Colored door | Solid; under its filter it becomes transparent and passable | All 6 colors | Passive |
-| Tinted wall | Same as the door, but larger and part of the level layout | All 6 colors | Passive |
-| Colored platform | Solid; under its filter it becomes passable | All 6 colors | Passive |
-| Hidden platform | Only appears under its filter | All 6 colors | Passive |
-| Brush | Collectible that replaces the key. Picked up by touching it. It can be hidden: under a filter that is not its own you only see its dotted outline, in the color you must pick | Neutral or hidden | On touch |
-| Lock | Blocks the way until you interact with it holding the brush | Neutral | F / X |
-| Switch / pressure plate | Opens doors and moves platforms | Neutral | F / X (switch); step on it (plate) |
-| Exit | Ends the level on touch and shows the victory screen | Neutral | Passive. Does it need a brush? _(pending)_ |
-| Left disc | Pickup at the start of level 4; unlocks the mixes | — | On touch |
-
-## Ability objects
-| Object | Ability | Behavior |
+## Level objects
+| Object | Behavior | Interaction |
 |---|---|---|
-| Cracked floor | Red (weight) | Breaks when you land on it with the red filter |
-| Pushable block | Red (weight) | Only moves with the red filter |
-| Jump wall | Yellow | Allows wall jumps |
-| Vine | Green _(out of scope)_ | Can be climbed |
-| Thin wall | Violet _(out of scope)_ | Can be phased through |
-| Long gap | Orange _(out of scope)_ | Crossed with the dash |
-
-There are no water areas: blue (float) just lowers gravity.
+| Colored block | Only there in its color | Passive |
+| Hiding wall | There in every color except its own | Passive |
+| Moving platform | Follows a path, back and forth, at 120 px/s or more. Grey ones are permanent; colored ones only exist in their color | Ride it |
+| Button | Opens the barrier that shares its color ID | Touch it |
+| Barrier | Blocks the way until its button is pressed | Passive |
+| Key | Follows Larry once picked up | Interact |
+| Door | Exit of the level; unlocks the next one | Interact, with the key |
+| Carrot | Hidden collectible, saved once picked up; a life in the boss fight | Touch it |
+| Second wheel | Pickup in level 4 that drops into the left side of the HUD | Touch it |
 
 ## Hazards
-| Hazard | Behavior | Color |
-|---|---|---|
-| Spikes | Kill on touch | Colored. The color is chosen per level; the 6 colors are proposed in the tilesets |
-| Fall | Leaving through the bottom edge of the screen kills | — |
-| Ant | Patrols side to side on a platform | One of the 6 colors |
-| Caterpillar | Patrols side to side _(proposal: slower)_ | One of the 6 colors |
-| Other insects | _(pending)_ | |
+| Hazard | Behavior |
+|---|---|
+| Spikes | Kill on touch, only while they are visible |
+| Fall | Leaving the level kills |
+| Frog | Patrols, turns at walls and chases Larry when close. A stomp defeats it |
+| Snake | Patrols and chases Larry, with a rattle. A stomp only stuns it for a few seconds |
 
-**Enemy rule:** under the filter of their color they become invisible, but they are still there and kill on touch. They are a threat to keep in mind when picking a filter. Due to scope, all of them patrol side to side. Can they be defeated (for example, by landing on them with red weight)? _(pending)_
+Patrol distance, speed and detection range can be tuned on each enemy.
+
+## Boss: Béchamel the Sixth
+| Attack | How to survive it |
+|---|---|
+| Rain of colored projectiles | Stand in the column with the gap, or match the color |
+| Chasing projectile | Switch to its color and it disappears |
+| Color spell | Changes the world's color; the boss glows with the coming color first |
+| Walls from the sides | Stand in the gap, or match the color |
+
+- **Projectiles of your color** turn see-through and cannot hurt you.
+- **Damaging the boss:** switch to red and press the button; the floor under Béchamel disappears. Each fall removes 1 of 6 health points.
+- **Rage:** after each hit the boss attacks faster and the button's cooldown gets shorter.
+- **Lives:** each collected carrot absorbs one hit, followed by a second of invulnerability. With none left, the next hit restarts the fight.
+- **Defeat:** the death animation plays, then the final dialogue and the credits.
