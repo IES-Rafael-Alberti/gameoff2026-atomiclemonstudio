@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://x00cpbyy8vu5" path="res://scenes/tilemaps.tscn" id="2_vwg62"]
 [ext_resource type="Script" uid="uid://jrgdgiuhox4p" path="res://scripts/camera_controller.gd" id="3_qf6rc"]
 [ext_resource type="Texture2D" uid="uid://cgeddsrb444od" path="res://assets/sprites/scenary/Tileset - 4 colors.png" id="4_5rvg2"]
-[ext_resource type="Script" uid="uid://c8eb8ah0xyotr" path="res://scripts/checkpoints_level3.gd" id="4_s8nj6"]
 [ext_resource type="Texture2D" uid="uid://d1umgh62arg4y" path="res://assets/sprites/scenary/door.png" id="5_jtv8s"]
 [ext_resource type="PackedScene" uid="uid://bqkcdngamp8yw" path="res://scenes/pause_menu.tscn" id="5_vwg62"]
 [ext_resource type="Texture2D" uid="uid://cynsxpl2fgqmg" path="res://assets/general/tilemap_decoration_prove.png" id="6_wa6ex"]
@@ -2747,10 +2746,6 @@ tile_set = SubResource("TileSet_guy1a")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=640248356]
 script = ExtResource("3_qf6rc")
 room_offset = Vector2(-512, -384)
-
-[node name="Checkpoints" type="Node" parent="." unique_id=1818447788 node_paths=PackedStringArray("player")]
-script = ExtResource("4_s8nj6")
-player = NodePath("../Player")
 
 [node name="MovingPlatforms" type="Node2D" parent="." unique_id=233435048]
 

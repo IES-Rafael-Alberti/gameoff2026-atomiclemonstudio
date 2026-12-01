@@ -92,7 +92,7 @@ func _build_body_metrics() -> void:
 # --------------------------------------------------
 
 func _on_color_changed(_color_name: String) -> void:
-	if not resolve_on_color_change or _is_dead():
+	if not resolve_on_color_change or not is_inside_tree() or _is_dead(): # llega diferida al cambiar de nivel
 		return
 
 	resolve_overlap()

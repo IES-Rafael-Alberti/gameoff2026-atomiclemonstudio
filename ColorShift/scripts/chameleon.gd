@@ -139,6 +139,7 @@ var is_recovering: bool = false
 var is_falling: bool = false
 var is_returning: bool = false
 var is_defeated: bool = false
+var _death_started: bool = false
 
 
 # Every interruption changes this token.
@@ -591,7 +592,7 @@ func _defeat_boss() -> void:
 
 	velocity.x = 0.0
 
-	boss_defeated.emit()
+	GameManager.protect_player(12.0)
 
 	# If already recovering, let the recovery finish.
 	# Otherwise, play the death animation normally.
@@ -600,6 +601,10 @@ func _defeat_boss() -> void:
 
 
 func _play_death_animation() -> void:
+	if _death_started:
+		return
+	_death_started = true
+
 	await get_tree().create_timer(0.3).timeout
 
 	if not is_inside_tree():
@@ -615,3 +620,10 @@ func _play_death_animation() -> void:
 	sprite.stop()
 
 	sprite.frame = sprite.sprite_frames.get_frame_count("death") - 1
+
+	await get_tree().create_timer(0.8).timeout
+
+	if not is_inside_tree():
+		return
+
+	boss_defeated.emit()

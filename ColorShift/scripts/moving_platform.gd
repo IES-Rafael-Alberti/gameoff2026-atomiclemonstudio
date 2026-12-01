@@ -38,6 +38,8 @@ const PLATFORM_REGIONS := {
 	"ORANGE": [1, 9, 11],
 }
 
+const MIN_SPEED := 120.0
+
 @export var speed: float = 60.0
 ## Distancia del recorrido en px (siempre positiva). 0 = curva dibujada a mano.
 @export_range(0.0, 10000.0, 1.0) var platform_distance: float = 0.0
@@ -59,6 +61,7 @@ var _pause_left: float = 0.0
 
 
 func _ready() -> void:
+	speed = maxf(speed, MIN_SPEED)
 	_follow.rotates = false
 	_follow.loop = false
 
@@ -98,7 +101,7 @@ func _on_color_changed(color: String) -> void:
 	# existen mientras su color esta activo.
 	var shown := platform_color == "GREY" or color == platform_color
 	_body.visible = shown
-	_shape.disabled = not shown
+	_shape.set_deferred("disabled", not shown) # puede llegar desde una colisión
 
 
 func _make_platform_texture(color: String) -> AtlasTexture:

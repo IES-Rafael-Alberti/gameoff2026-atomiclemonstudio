@@ -2,6 +2,7 @@ extends Node
 
 const CONTENT_SIZE := Vector2i(1366, 768)
 const TIMELINE := "timeline"
+const SkipButton := preload("res://scripts/skip_button.gd")
 
 var _original_content_size := Vector2i.ZERO
 
@@ -12,6 +13,7 @@ func _ready() -> void:
 	window.content_scale_size = CONTENT_SIZE
 
 	Dialogic.timeline_ended.connect(_on_timeline_ended, CONNECT_ONE_SHOT)
+	add_child(SkipButton.new())
 	Dialogic.start(TIMELINE)
 
 
@@ -21,4 +23,5 @@ func _exit_tree() -> void:
 
 
 func _on_timeline_ended() -> void:
+	GameManager.mark_cutscene_seen(TIMELINE)
 	SceneManager.change_scene("level_1")

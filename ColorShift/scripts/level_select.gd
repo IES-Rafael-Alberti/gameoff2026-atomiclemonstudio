@@ -122,9 +122,9 @@ func _make_button(n: int) -> Button:
 	_place_on_card(label, MenuStyle.CARD_TEXT)
 	button.add_child(label)
 
-	if LEVELS.has(n):
+	if LEVELS.has(n) and n <= GameManager.unlocked_level:
 		if n == 1:
-			button.pressed.connect(SceneManager.change_scene.bind("dialogue_intro"))
+			button.pressed.connect(_on_first_level_pressed)
 		else:
 			button.pressed.connect(SceneManager.change_scene.bind(LEVELS[n]))
 	else:
@@ -146,6 +146,11 @@ func _make_button(n: int) -> Button:
 func _place_on_card(node: Control, area: Rect2) -> void:
 	node.position = area.position * MenuStyle.CARD_SCALE
 	node.size = area.size * MenuStyle.CARD_SCALE
+
+
+func _on_first_level_pressed() -> void:
+	var target := "level_1" if GameManager.is_cutscene_seen("timeline") else "dialogue_intro"
+	SceneManager.change_scene(target)
 
 
 func _on_back_pressed() -> void:

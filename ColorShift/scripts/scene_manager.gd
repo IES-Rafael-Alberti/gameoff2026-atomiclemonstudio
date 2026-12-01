@@ -38,7 +38,7 @@ func _ready() -> void:
 	call_deferred("_configure_starting_scene")
 
 	_fade_layer = CanvasLayer.new()
-	_fade_layer.layer = 100 # above any HUD
+	_fade_layer.layer = 101 # above any HUD
 	add_child(_fade_layer)
 
 	_fade_rect = ColorRect.new()
@@ -109,6 +109,10 @@ func reload_scene() -> void:
 	await _fade_to(0.0)
 
 	is_transitioning = false
+
+
+func cover_screen() -> void:
+	_fade_rect.modulate.a = 1.0
 
 
 func get_current_scene() -> String:

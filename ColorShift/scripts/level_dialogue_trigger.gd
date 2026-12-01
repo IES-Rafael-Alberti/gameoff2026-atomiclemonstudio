@@ -7,9 +7,11 @@ extends Node
 const CONTENT_SIZE := Vector2i(1366, 768)
 # Above ColorDisc sidebars/wheels (80), below ScreenTransition (90) and Pause_Menu (95).
 const DIALOGUE_CANVAS_LAYER := 85
+const SkipButton := preload("res://scripts/skip_button.gd")
 
 var _paused_scene: Node
 var _previous_process_mode: Node.ProcessMode
+var _current_timeline := ""
 var _dialogue_active := false
 var _original_content_size := Vector2i.ZERO
 var _credits_after_dialogue := false
@@ -56,12 +58,18 @@ func _exit_tree() -> void:
 
 
 func _on_boss_defeated() -> void:
-	if not boss_timeline.is_empty():
-		_credits_after_dialogue = true # guion 3B: tras el diálogo final salen los créditos
-		_start_timeline(boss_timeline)
+	if boss_timeline.is_empty():
+		return
+	if GameManager.is_cutscene_seen(boss_timeline):
+		SceneManager.change_scene("credits")
+		return
+	_credits_after_dialogue = true # guion 3B: tras el diálogo final salen los créditos
+	_start_timeline(boss_timeline)
 
 
 func _start_timeline(timeline: String) -> void:
+	if GameManager.is_cutscene_seen(timeline):
+		return
 	var timeline_path := "res://dialogues/%s.dtl" % timeline
 	if not ResourceLoader.exists(timeline_path):
 		push_error("Level dialogue trigger: Timeline not found at '%s'." % timeline_path)
@@ -78,10 +86,12 @@ func _start_timeline(timeline: String) -> void:
 	_previous_process_mode = _paused_scene.process_mode
 	_paused_scene.process_mode = Node.PROCESS_MODE_DISABLED
 	_dialogue_active = true
+	_current_timeline = timeline
 	MusicAndSounds.set_dialogue_music_suppressed(true)
 	Dialogic.timeline_ended.connect(_on_timeline_ended, CONNECT_ONE_SHOT)
 	if not Dialogic.Styles.style_changed.is_connected(_on_style_changed):
 		Dialogic.Styles.style_changed.connect(_on_style_changed)
+	add_child(SkipButton.new())
 	var layout := Dialogic.start(timeline)
 	_apply_dialogue_layer(layout)
 
@@ -109,10 +119,13 @@ func _disconnect_dialogue_signals() -> void:
 
 func _on_timeline_ended() -> void:
 	_disconnect_dialogue_signals()
-	if is_instance_valid(_paused_scene):
-		_paused_scene.process_mode = _previous_process_mode
+	GameManager.mark_cutscene_seen(_current_timeline)
+	var paused_scene := _paused_scene
 	_paused_scene = null
 	_dialogue_active = false
 	MusicAndSounds.set_dialogue_music_suppressed(false)
 	if _credits_after_dialogue:
+		SceneManager.cover_screen()
 		SceneManager.change_scene("credits")
+	elif is_instance_valid(paused_scene):
+		paused_scene.process_mode = _previous_process_mode
