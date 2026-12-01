@@ -37,7 +37,7 @@ That is how the game starts now, with a short story told in drawings and dialogu
   <figcaption><strong>Blue!</strong> The forest looks much better like this.</figcaption>
 </figure>
 
-Gunter also gave the characters **moods**, so Larry and Béchamel can look sad or angry while they talk.
+Alejandro also gave the characters **moods**, so Larry and Béchamel can look sad or angry while they talk.
 
 ## Time to face Béchamel
 
