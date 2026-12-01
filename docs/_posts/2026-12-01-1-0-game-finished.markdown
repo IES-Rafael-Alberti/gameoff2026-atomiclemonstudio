@@ -11,9 +11,9 @@ breadcrumb:
 
 ## We did it!
 
-**ColorShift 1.0 is finished**, and you can play it right now in your browser on [itch.io](https://atomic-lemon-studio.itch.io/colorshift).
+After a whole month of drawing, coding, testing and eating way too many virtual carrots... **ColorShift 1.0 is finished!** 🎉 You can play it right now in your browser on [itch.io](https://atomic-lemon-studio.itch.io/colorshift).
 
-In the [sixth devlog]({{ '/dev-log/2026/11/29/devlog-6-a-villain-a-fight-and-a-lot-of-carrots.html' | relative_url }}) we still had three things to do: put everything together in one version, play the fight again and again, and publish the game. These last days were all about that. Here is how it went.
+In the [sixth devlog]({{ '/dev-log/2026/11/29/devlog-6-a-villain-a-fight-and-a-lot-of-carrots.html' | relative_url }}) we still had three things to do: put everything together in one version, play the fight again and again, and publish the game. These last days were all about that, and we are very happy with how it turned out. Grab a carrot and let's go!
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/finalpost/main-menu.png' | relative_url }}" width="1111" height="625"
@@ -23,11 +23,11 @@ In the [sixth devlog]({{ '/dev-log/2026/11/29/devlog-6-a-villain-a-fight-and-a-l
 
 ## Everything in one place
 
-For weeks, the fight, the enemies and the backgrounds lived in different branches. Now they are all in the same game:
+For weeks, the fight, the enemies and the backgrounds lived in different corners of the project, each one growing on its own. Now they are finally together in the same game:
 
 - **Gloria's backgrounds and decorations** are in every level, and Larry, the enemies and the platforms are always drawn in front of them.
 - **Antonio's frog and snake** are in the levels, with their new sounds: a bounce when you land on them and a rattle when a snake is on screen.
-- **Joel's fight**, with every attack tuned after many, many tries, so it is hard but fair.
+- **Joel's fight**, with every attack tuned after many, many tries (and many, many lost carrots), so it is hard but fair.
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/finalpost/level-select-boss.png' | relative_url }}" width="1111" height="625"
@@ -37,7 +37,7 @@ For weeks, the fight, the enemies and the backgrounds lived in different branche
 
 ## The fight with Béchamel
 
-Béchamel now talks to Larry before the fight. Gunter wrote the dialogues and drew the scenes, and the characters change their face while they talk.
+Before the first projectile flies, Béchamel has a few words for Larry. Gunter wrote the dialogues and drew the scenes, and the characters make faces while they talk. Béchamel's angry face is our favourite.
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/finalpost/bechamel-before-the-fight.png' | relative_url }}" width="1111" height="625"
@@ -59,25 +59,27 @@ When Béchamel changes the color of the world, it now looks just like when you d
   <figcaption><strong>All blue now.</strong> And the red projectiles are on their way.</figcaption>
 </figure>
 
-The fight also has its own music now: Antonio chose **"Fantastic Battle Music"** by ISAo, and it really makes your heart beat faster.
+The fight also has its own music now: Antonio chose **"Fantastic Battle Music"** by ISAo. Try not to jump faster when it starts. We can't.
 
-One more thing: we counted again, and there are **9 carrots** in the levels, not 10. So you can have up to 9 lives in the fight. The carrot counter also has a black outline now, so you can read it on the light backgrounds.
+Oh, and a small confession: we counted again, and there are **9 carrots** in the levels, not 10. Oops! So you can have up to 9 lives in the fight. The carrot counter also has a black outline now, so you can read it on the light backgrounds.
 
 ## The end (and the credits)
 
-Beat Béchamel and you will see how the story ends. We will not tell you here!
+Beat Béchamel and you will see how the story ends. No spoilers here, we promise!
 
 After the ending, the **credits** roll with the names of the whole team and of everyone who made the music and sounds we used. While they roll, Larry, Béchamel, the frog and the snake walk and jump around at the bottom of the screen. The credits music is **"Snowfall"** by Kistol.
 
-If you have seen the story before, you can skip it: each cutscene shows a **Skip** button in the top right corner, and the credits go faster if you hold the jump button (or end with the pause button).
+Already know the story by heart? No problem, you can skip it: each cutscene shows a **Skip** button in the top right corner, and the credits go faster if you hold the jump button (or end with the pause button).
 
 ## Small things that make a big difference
+
+The kind of details nobody notices... until they are missing:
 
 - Each cutscene only plays the first time. You do not have to watch the intro every time you start level 1.
 - The second color wheel slides in from the side when you pick it up.
 - Slow moving platforms are a bit faster, so you wait less.
 - The key no longer follows Larry to the next level.
-- The web version had a few problems that only showed up in the browser. The dialogues were missing, the logo at the start gave an error, and the names of the keys in the options could be wrong. They are all fixed.
+- The web version had a few problems that only showed up in the browser. The dialogues were missing, the logo at the start gave an error, and the names of the keys in the options could be wrong. They are all fixed now. Sorry about that!
 
 ## Thank you!
 
@@ -90,6 +92,6 @@ ColorShift was made in one month for **GitHub Game Off 2026** by Atomic Lemon St
 - **Lorena**: art, marketing
 - **Gloria**: lead artist
 
-Thanks a lot for reading our devlogs and for playing. If you play ColorShift, tell us how far you got against Béchamel!
+Making a game in a month was crazy, tiring and a lot of fun. Thanks a lot for reading our devlogs and for playing! If you try ColorShift, tell us how far you got against Béchamel. And if you beat him... well done, the colors are back thanks to you. 🌈
 
 **[Play ColorShift on itch.io](https://atomic-lemon-studio.itch.io/colorshift)**
