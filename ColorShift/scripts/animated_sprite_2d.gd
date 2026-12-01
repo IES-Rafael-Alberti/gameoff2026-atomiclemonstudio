@@ -52,4 +52,6 @@ extends AnimationPlayer
 		animation.value_track_set_update_mode(animation_track_index, Animation.UPDATE_DISCRETE)
 		animation.value_track_set_update_mode(frame_track_index, Animation.UPDATE_DISCRETE)
 
-	EditorInterface.get_editor_toaster().push_toast("Animations have been synced!")
+	# EditorInterface solo existe en el editor; nombrarlo rompe el script exportado
+	if Engine.has_singleton("EditorInterface"):
+		Engine.get_singleton("EditorInterface").get_editor_toaster().push_toast("Animations have been synced!")
