@@ -125,6 +125,11 @@ var _next_color := ""
 
 var _warning := ShaderMaterial.new()
 
+# Placeholder: aviso sonoro de la carga del cambio de color. Pon aquí <color>.ogg
+# (red.ogg, blue.ogg, orange.ogg...) o charge.ogg para todos. Sin archivo, no suena.
+const COLOR_CHARGE_SOUND_DIR := "res://bso_colorshift/boss fight/color charge/"
+var _charge_player := AudioStreamPlayer.new()
+
 var is_alive: bool = true
 var is_running_sequence: bool = false
 
@@ -175,6 +180,9 @@ func _ready() -> void:
 	_warning.shader = preload("res://shader/replace_color.gdshader")
 	_warning.set_shader_parameter("tolerance", 0.45)
 	_warning.set_shader_parameter("flash", 0.5)
+
+	_charge_player.bus = "SFX"
+	add_child(_charge_player)
 
 	starting_position = global_position
 
@@ -424,6 +432,8 @@ func cast_spell(spell_name: String) -> void:
 		"new_color",
 		ScreenTransition.COLOR_TINTS.get(_next_color, Color.WHITE)
 	)
+	if _next_color != "":
+		_play_color_charge_sound(_next_color)
 
 	# Play cast animation.
 	sprite.play("cast")
@@ -503,6 +513,15 @@ func spawn_platforms_spell() -> void:
 	_spell_parent().add_child(spell)
 
 	spell.global_position = attack_point.global_position
+
+
+func _play_color_charge_sound(color_name: String) -> void:
+	for file_name in [color_name.to_lower() + ".ogg", "charge.ogg"]:
+		var path: String = COLOR_CHARGE_SOUND_DIR + file_name
+		if ResourceLoader.exists(path):
+			_charge_player.stream = load(path)
+			_charge_player.play()
+			return
 
 
 func _sweep_to_color(color_name: String) -> void:
