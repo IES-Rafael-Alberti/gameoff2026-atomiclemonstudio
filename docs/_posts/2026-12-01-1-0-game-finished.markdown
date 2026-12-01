@@ -83,7 +83,6 @@ The kind of details nobody notices... until they are missing:
 
 - Each cutscene only plays the first time. You do not have to watch the intro every time you start level 1.
 - The second color wheel slides in from the side when you pick it up.
-- Slow moving platforms are a bit faster, so you wait less.
 - The key no longer follows Larry to the next level.
 - The web version had a few problems that only showed up in the browser. The dialogues were missing, the logo at the start gave an error, and the names of the keys in the options could be wrong. They are all fixed now. Sorry about that!
 
