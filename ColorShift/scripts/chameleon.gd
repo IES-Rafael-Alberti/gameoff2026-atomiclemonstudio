@@ -488,14 +488,14 @@ func spawn_spell(spell_name: String, token: int) -> void:
 
 func spawn_platforms_spell() -> void:
 	if platforms_spell_scene == null:
-		GameManager.randomize_color(_next_color)
+		_sweep_to_color(_next_color)
 		return
 
 	var spell := platforms_spell_scene.instantiate() as Node2D
 
 	if spell == null:
 		push_error("Chameleon: Platforms spell root must be Node2D!")
-		GameManager.randomize_color(_next_color)
+		_sweep_to_color(_next_color)
 		return
 
 	spell.set("next_color", _next_color)
@@ -503,6 +503,12 @@ func spawn_platforms_spell() -> void:
 	_spell_parent().add_child(spell)
 
 	spell.global_position = attack_point.global_position
+
+
+func _sweep_to_color(color_name: String) -> void:
+	while ScreenTransition.is_busy():
+		await ScreenTransition.sweep_finished
+	ScreenTransition.sweep(GameManager.randomize_color.bind(color_name))
 
 
 # --------------------------------------------------
