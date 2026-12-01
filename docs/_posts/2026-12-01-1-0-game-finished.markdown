@@ -9,6 +9,12 @@ breadcrumb:
     url: /dev-log/
 ---
 
+<figure class="sprite-sheet">
+  <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/finalpost/release-post-img.png' | relative_url }}" width="1600" height="1200"
+       alt="A drawing on a dark grey background. Larry, the white rabbit, laughs and pops a party popper full of colorful streamers, with a red ribbon that says RELEASE!! Next to him, a smiling character with blond hair, a sprout on top and yellow overalls waves.">
+  <figcaption><strong>Release!!</strong> Art by Lorena.</figcaption>
+</figure>
+
 ## We did it!
 
 After a whole month of drawing, coding, testing and eating way too many virtual carrots... **ColorShift 1.0 is finished!** 🎉 You can play it right now in your browser on [itch.io](https://atomic-lemon-studio.itch.io/colorshift).
