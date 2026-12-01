@@ -54,7 +54,7 @@ And how do you hurt a chameleon? With a **red button**. It only works when you a
 
 ## Carrots are lives
 
-Remember the 10 carrots hidden in the levels? In the fight, **each carrot is a life**. When something hits Larry, Larry eats a carrot (*crunch!*), flashes red and is safe for a second. If you run out of carrots, the next hit sends you back to the start of the fight. So yes, it pays to collect them all.
+Remember the 9 carrots hidden in the levels? In the fight, **each carrot is a life**. When something hits Larry, Larry eats a carrot (*crunch!*), flashes red and is safe for a second. If you run out of carrots, the next hit sends you back to the start of the fight. So yes, it pays to collect them all.
 
 The carrots also have a new sound when you pick them up. Antonio says the old one sounded like a hospital, and we all agree.
 

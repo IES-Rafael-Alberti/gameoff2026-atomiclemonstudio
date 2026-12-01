@@ -32,7 +32,7 @@ And Larry's picture in the main menu is getting a shiny new effect. More about i
 
 ## Carrots!
 
-The things to collect in the levels are now **carrots**, 10 in the whole game. Pick one up and a small counter like **3/10** pops up in the corner for a moment, so you always know how many you have. What are they for? You will see...
+The things to collect in the levels are now **carrots**, 9 in the whole game. Pick one up and a small counter like **3/9** pops up in the corner for a moment, so you always know how many you have. What are they for? You will see...
 
 <figure class="sprite-sheet">
   <img class="sprite sprite--concept" src="{{ '/assets/img/devlog/fifthpost/Devlog2.png' | relative_url }}" width="1600" height="1200"
