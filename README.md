@@ -99,6 +99,8 @@ The project is released under the [MIT license](LICENSE). Third-party assets kee
 | "Replace Color" shader | edo0xff (CC0) |
 | "Underwater" (menu music) | [Cleyton Kauffman](https://soundcloud.com/cleytonkauffman) |
 | "Enchanted Tiki 86" (level music) | [cynicmusic.com](https://opengameart.org/content/enchanted-tiki-86) |
+| "Fantastic Battle Music" (boss fight) | [ISAo](https://opengameart.org/content/fantastic-battle-music-piano-electronic) (SOUND AIRYLUVS) |
+| "Snowfall" (credits) | [Kistol](https://opengameart.org/content/snowfall) |
 | Light switch sound | Sound effect by Nicole Marie T |
 | "Annulet of Absorption" | CosmicD ([freesound.org](https://freesound.org/people/CosmicD/)) |
 | "7 Eating Crunches" | [StarNinjas](https://opengameart.org/content/7-eating-crunches) (CC0) |
@@ -106,3 +108,4 @@ The project is released under the [MIT license](LICENSE). Third-party assets kee
 | Door sound | dragon-studio (Pixabay) |
 | Key sound | litupsubway (Pixabay) |
 | Snake rattle | tanweraman (Pixabay) |
+| Magic spell sounds | koiroylers, daviddumaisaudio (Pixabay) |
