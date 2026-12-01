@@ -10,6 +10,8 @@ extends Node
 
 const MENU_MUSIC := preload("res://bso_colorshift/backgrounds/Underwater/Cleyton RX - Underwater.mp3")
 const LEVEL_MUSIC := preload("res://bso_colorshift/backgrounds/Enchanted Tiki 86/enchanted tiki 86.mp3")
+const LEVEL_8_MUSIC := preload("res://bso_colorshift/boss fight/fantastic battle music/dova_Apocalypse Doors_master.mp3")
+const CREDITS_MUSIC := preload("res://bso_colorshift/game credits/Snowfall/Snowfall (Looped ver.).ogg")
 const JUMP_SOUND := preload("res://bso_colorshift/larry/jump/saltop2/freesound_community-17-salto-p2-100872.mp3")
 const STOMP_BOUNCE_SOUND := preload("res://bso_colorshift/larry/jump/salto03/freesound_community-03-salto-45269.mp3")
 const DEATH_SOUND := preload("res://bso_colorshift/larry/death/human-impact-on-ground-6982/freesound_community-human-impact-on-ground-6982.mp3")
@@ -34,6 +36,8 @@ const MUSIC_FADE_FROM_DB := -30.0
 ## Se pueden ajustar aqui los dos temas de forma independiente.
 const MENU_MUSIC_VOLUME_DB := -10.0
 const LEVEL_MUSIC_VOLUME_DB := -10.0
+const LEVEL_8_MUSIC_VOLUME_DB := -10.0
+const CREDITS_MUSIC_VOLUME_DB := -10.0
 
 ## Avoids playing the menu sound twice when a click triggers hover + focus.
 const MENU_SELECT_COOLDOWN_MS := 60
@@ -110,6 +114,8 @@ func _ready() -> void:
 
 	_make_looping(MENU_MUSIC)
 	_make_looping(LEVEL_MUSIC)
+	_make_looping(LEVEL_8_MUSIC)
+	_make_looping(CREDITS_MUSIC)
 	_make_looping(WALK_SOUND)
 
 	_music.stream = MENU_MUSIC
@@ -224,10 +230,10 @@ func _sync_music(scene_name: String) -> void:
 	if scene_name.to_lower() in SILENT_SCENES:
 		return
 
-	var next_stream: AudioStream = LEVEL_MUSIC if _is_level(scene_name) else MENU_MUSIC
+	var next_stream := _music_for_scene(scene_name)
 
 	# Do not overlap the level music with the amulet intro.
-	if next_stream == LEVEL_MUSIC and _amulet.playing:
+	if (next_stream == LEVEL_MUSIC or next_stream == LEVEL_8_MUSIC) and _amulet.playing:
 		_pending_music_scene = scene_name
 		return
 
@@ -235,7 +241,21 @@ func _sync_music(scene_name: String) -> void:
 	_play_music(next_stream)
 
 
+func _music_for_scene(scene_name: String) -> AudioStream:
+	match scene_name.to_lower():
+		"credits":
+			return CREDITS_MUSIC
+		"level_8":
+			return LEVEL_8_MUSIC
+		_:
+			return LEVEL_MUSIC if _is_level(scene_name) else MENU_MUSIC
+
+
 func _music_volume_for(stream: AudioStream) -> float:
+	if stream == LEVEL_8_MUSIC:
+		return LEVEL_8_MUSIC_VOLUME_DB
+	if stream == CREDITS_MUSIC:
+		return CREDITS_MUSIC_VOLUME_DB
 	return LEVEL_MUSIC_VOLUME_DB if stream == LEVEL_MUSIC else MENU_MUSIC_VOLUME_DB
 
 
@@ -259,7 +279,7 @@ func _suppress_music() -> void:
 func _play_music(next_stream: AudioStream) -> void:
 	if next_stream == null:
 		return
-	if _dialogue_music_suppressed and next_stream == LEVEL_MUSIC:
+	if _dialogue_music_suppressed and (next_stream == LEVEL_MUSIC or next_stream == LEVEL_8_MUSIC):
 		return
 
 	var target_db := _music_volume_for(next_stream)
@@ -309,8 +329,9 @@ func _on_amulet_finished() -> void:
 
 	# The level scene may already be loaded, waiting for the intro to end.
 	if _pending_music_scene != "":
+		var pending_stream := _music_for_scene(_pending_music_scene)
 		_pending_music_scene = ""
-		_play_music(LEVEL_MUSIC)
+		_play_music(pending_stream)
 	else:
 		# The transition was cancelled: bring the previous track back.
 		_play_music(_current_music)
