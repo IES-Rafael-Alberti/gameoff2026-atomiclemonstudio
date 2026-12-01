@@ -1,5 +1,7 @@
 # ColorShift
 
+[![ColorShift main menu: Larry, a white rabbit knight, shoots a rainbow beam that brings color back to a grey forest and Béchamel's castle.](docs/assets/img/devlog/finalpost/main-menu.png)](https://atomic-lemon-studio.itch.io/colorshift)
+
 [![Build and publish to itch.io](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/itch.yml/badge.svg?branch=main)](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/itch.yml)
 [![Lowercase folders](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/scripts-case.yml/badge.svg?branch=develop)](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/scripts-case.yml)
 
@@ -99,6 +101,8 @@ The project is released under the [MIT license](LICENSE). Third-party assets kee
 | "Replace Color" shader | edo0xff (CC0) |
 | "Underwater" (menu music) | [Cleyton Kauffman](https://soundcloud.com/cleytonkauffman) |
 | "Enchanted Tiki 86" (level music) | [cynicmusic.com](https://opengameart.org/content/enchanted-tiki-86) |
+| "Fantastic Battle Music" (boss fight) | [ISAo](https://opengameart.org/content/fantastic-battle-music-piano-electronic) (SOUND AIRYLUVS) |
+| "Snowfall" (credits) | [Kistol](https://opengameart.org/content/snowfall) |
 | Light switch sound | Sound effect by Nicole Marie T |
 | "Annulet of Absorption" | CosmicD ([freesound.org](https://freesound.org/people/CosmicD/)) |
 | "7 Eating Crunches" | [StarNinjas](https://opengameart.org/content/7-eating-crunches) (CC0) |
@@ -106,3 +110,4 @@ The project is released under the [MIT license](LICENSE). Third-party assets kee
 | Door sound | dragon-studio (Pixabay) |
 | Key sound | litupsubway (Pixabay) |
 | Snake rattle | tanweraman (Pixabay) |
+| Magic spell sounds | koiroylers, daviddumaisaudio (Pixabay) |
