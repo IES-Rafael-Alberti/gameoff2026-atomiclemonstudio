@@ -9,8 +9,7 @@ var next_color := "" # Color anunciado por el jefe; vacío = al azar
 
 
 func _ready() -> void:
-	# Randomly change the actual game color.
-	GameManager.randomize_color(next_color)
+	_sweep_to_next_color()
 
 	if sprite == null:
 		await get_tree().create_timer(effect_duration).timeout
@@ -37,3 +36,10 @@ func _ready() -> void:
 	await tween.finished
 
 	queue_free()
+
+
+# Mismo barrido que al cambiar Larry de color, en vez de cambiarlo de golpe
+func _sweep_to_next_color() -> void:
+	while ScreenTransition.is_busy():
+		await ScreenTransition.sweep_finished
+	ScreenTransition.sweep(GameManager.randomize_color.bind(next_color))
