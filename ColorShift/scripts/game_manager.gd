@@ -29,7 +29,7 @@ var music_volume: float = 1.0
 
 var color_blind_mode: String = "Normal"
 
-const number_of_carrots: int = 10
+const number_of_carrots: int = 9
 var carrots_picked: int = 0
 signal carrot_collected
 var lives: int = 0 # zanahorias que se gastan como vidas en el jefe
