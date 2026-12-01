@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkqwumywhrafb"
+path="res://.godot/imported/dova_Apocalypse Doors_master.mp3-60a02a2d9d3635aeeda88eb10c5fb1cd.mp3str"
+
+[deps]
+
+source_file="res://bso_colorshift/boss fight/fantastic battle music/dova_Apocalypse Doors_master.mp3"
+dest_files=["res://.godot/imported/dova_Apocalypse Doors_master.mp3-60a02a2d9d3635aeeda88eb10c5fb1cd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
