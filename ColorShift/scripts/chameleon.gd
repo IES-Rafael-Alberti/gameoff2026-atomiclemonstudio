@@ -125,10 +125,11 @@ var _next_color := ""
 
 var _warning := ShaderMaterial.new()
 
-# Placeholder: aviso sonoro de la carga del cambio de color. Pon aquí <color>.ogg
-# (red.ogg, blue.ogg, orange.ogg...) o charge.ogg para todos. Sin archivo, no suena.
-const COLOR_CHARGE_SOUND_DIR := "res://bso_colorshift/boss fight/color charge/"
-var _charge_player := AudioStreamPlayer.new()
+# Anticipación del cambio de color (corto) y hechizo de cada ataque (largo)
+const ANTICIPATION_SOUND := preload("res://bso_colorshift/bechamel/daviddumaisaudio-magical-spell-cast-190272.mp3")
+const SPELL_SOUND := preload("res://bso_colorshift/bechamel/koiroylers-magic-spell-353606.mp3")
+var _anticipation_player := AudioStreamPlayer.new()
+var _spell_player := AudioStreamPlayer.new()
 
 var is_alive: bool = true
 var is_running_sequence: bool = false
@@ -181,8 +182,13 @@ func _ready() -> void:
 	_warning.set_shader_parameter("tolerance", 0.45)
 	_warning.set_shader_parameter("flash", 0.5)
 
-	_charge_player.bus = "SFX"
-	add_child(_charge_player)
+	_anticipation_player.stream = ANTICIPATION_SOUND
+	_anticipation_player.bus = "SFX"
+	add_child(_anticipation_player)
+	_spell_player.stream = SPELL_SOUND
+	_spell_player.bus = "SFX"
+	_spell_player.max_polyphony = 2 # dura más que la pausa entre ataques
+	add_child(_spell_player)
 
 	starting_position = global_position
 
@@ -253,6 +259,7 @@ func _start_fall() -> void:
 
 	# Interrupt the current attack.
 	action_token += 1
+	_anticipation_player.stop()
 
 	velocity.x = 0.0
 
@@ -433,7 +440,7 @@ func cast_spell(spell_name: String) -> void:
 		ScreenTransition.COLOR_TINTS.get(_next_color, Color.WHITE)
 	)
 	if _next_color != "":
-		_play_color_charge_sound(_next_color)
+		_anticipation_player.play()
 
 	# Play cast animation.
 	sprite.play("cast")
@@ -475,6 +482,8 @@ func spawn_spell(spell_name: String, token: int) -> void:
 	if not is_alive or token != action_token:
 		return
 
+	_spell_player.play()
+
 	match spell_name:
 		"downward_projectile":
 			await _downward_attack.execute(self, token)
@@ -513,15 +522,6 @@ func spawn_platforms_spell() -> void:
 	_spell_parent().add_child(spell)
 
 	spell.global_position = attack_point.global_position
-
-
-func _play_color_charge_sound(color_name: String) -> void:
-	for file_name in [color_name.to_lower() + ".ogg", "charge.ogg"]:
-		var path: String = COLOR_CHARGE_SOUND_DIR + file_name
-		if ResourceLoader.exists(path):
-			_charge_player.stream = load(path)
-			_charge_player.play()
-			return
 
 
 func _sweep_to_color(color_name: String) -> void:
@@ -614,6 +614,7 @@ func _defeat_boss() -> void:
 
 	# Interrupt any active attack.
 	action_token += 1
+	_anticipation_player.stop()
 
 	velocity.x = 0.0
 
