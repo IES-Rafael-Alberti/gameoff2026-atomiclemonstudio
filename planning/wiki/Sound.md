@@ -7,6 +7,8 @@ Music and sound effects.
 |---|---|---|
 | Menus | "Underwater" | Cleyton Kauffman |
 | Levels | "Enchanted Tiki 86" | cynicmusic.com |
+| Boss fight | "Fantastic Battle Music" | ISAo |
+| Credits | "Snowfall" | Kistol |
 
 - The studio intro has no menu music.
 - Level music stops during dialogues.
@@ -26,6 +28,8 @@ Music and sound effects.
 | Door | Opening it | dragon-studio (Pixabay) |
 | Frog croaks | Frogs | |
 | Rattle | Snakes on screen | tanweraman (Pixabay) |
+| Spell warning | Béchamel charges a color change | daviddumaisaudio (Pixabay) |
+| Spell | Béchamel casts any attack | koiroylers (Pixabay) |
 
 ## Technical
 Separate **Music** and **SFX** buses, with master, music and effects sliders in Options.
