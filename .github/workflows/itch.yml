@@ -42,10 +42,13 @@ jobs:
         working-directory: ColorShift
         run: |
           mkdir -v -p build/web
+          godot --headless --import # sin esto no se exportan los diálogos
           godot --headless --verbose --export-release "Web" build/web/index.html
 
       - name: Check the build
-        run: test -f ColorShift/build/web/index.html
+        run: |
+          test -f ColorShift/build/web/index.html
+          grep -aq "dialogues/timeline.dtl" ColorShift/build/web/index.pck # los diálogos van en el paquete
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
