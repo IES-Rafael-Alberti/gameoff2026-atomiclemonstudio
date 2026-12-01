@@ -38,8 +38,6 @@ const PLATFORM_REGIONS := {
 	"ORANGE": [1, 9, 11],
 }
 
-const MIN_SPEED := 120.0
-
 @export var speed: float = 60.0
 ## Distancia del recorrido en px (siempre positiva). 0 = curva dibujada a mano.
 @export_range(0.0, 10000.0, 1.0) var platform_distance: float = 0.0
@@ -61,7 +59,6 @@ var _pause_left: float = 0.0
 
 
 func _ready() -> void:
-	speed = maxf(speed, MIN_SPEED)
 	_follow.rotates = false
 	_follow.loop = false
 
