@@ -49,7 +49,3 @@ Delete `collectables.cfg` to start over. On the web, `user://` lives in the brow
 - A pull request into `main` builds the web export; merging it publishes to itch.io with butler (`.github/workflows/itch.yml`).
 - It uses the repository variables `ITCHIO_USERNAME` and `ITCHIO_GAME` and the secret `BUTLER_API_KEY`.
 - `.github/workflows/scripts-case.yml` fails if `Scripts/` or `Scenes/` paths come back: the build runs on Linux.
-
-## Known issues
-- Console errors when changing level (`player_safety.gd`) and when picking up the second wheel (`moving_platform.gd`).
-- The carrot counter shows a total of 10, but the levels hold 9.
