@@ -101,7 +101,7 @@ func _on_color_changed(color: String) -> void:
 	# existen mientras su color esta activo.
 	var shown := platform_color == "GREY" or color == platform_color
 	_body.visible = shown
-	_shape.disabled = not shown
+	_shape.set_deferred("disabled", not shown) # puede llegar desde una colisión
 
 
 func _make_platform_texture(color: String) -> AtlasTexture:
