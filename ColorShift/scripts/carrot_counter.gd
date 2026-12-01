@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 func _on_lives_changed(lives: int) -> void:
-	var boss := GameManager.current_level_number == 8 # en el jefe se queda fijo con las vidas
+	var boss: bool = GameManager.current_level_number == 8 # en el jefe se queda fijo con las vidas
 	if visibility_tween and visibility_tween.is_valid():
 		visibility_tween.kill()
 	visible = boss
