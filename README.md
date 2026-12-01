@@ -1,5 +1,7 @@
 # ColorShift
 
+[![ColorShift main menu: Larry, a white rabbit knight, shoots a rainbow beam that brings color back to a grey forest and Béchamel's castle.](docs/assets/img/devlog/finalpost/main-menu.png)](https://atomic-lemon-studio.itch.io/colorshift)
+
 [![Build and publish to itch.io](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/itch.yml/badge.svg?branch=main)](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/itch.yml)
 [![Lowercase folders](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/scripts-case.yml/badge.svg?branch=develop)](https://github.com/IES-Rafael-Alberti/gameoff2026-atomiclemonstudio/actions/workflows/scripts-case.yml)
 
