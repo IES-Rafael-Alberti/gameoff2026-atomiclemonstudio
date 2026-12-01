@@ -3544,36 +3544,42 @@ platform_color = "ORANGE"
 [node name="chameleon 1" type="Node2D" parent="MovingPlatforms" unique_id=684693804]
 
 [node name="MovingPlatform" parent="MovingPlatforms/chameleon 1" unique_id=1501357321 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1100, 118)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "RED"
 
 [node name="MovingPlatform2" parent="MovingPlatforms/chameleon 1" unique_id=827926402 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1004, 118)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "RED"
 
 [node name="MovingPlatform3" parent="MovingPlatforms/chameleon 1" unique_id=1023351064 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(908, 118)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "RED"
 
 [node name="MovingPlatform4" parent="MovingPlatforms/chameleon 1" unique_id=1761171869 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(813, 118)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "RED"
 
 [node name="MovingPlatform5" parent="MovingPlatforms/chameleon 1" unique_id=1577021863 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1196, 118)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "RED"
 
 [node name="MovingPlatform6" parent="MovingPlatforms/chameleon 1" unique_id=2098515131 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1292, 118)
 speed = 100.0
 platform_distance = 360.0
@@ -3582,36 +3588,42 @@ platform_color = "RED"
 [node name="chameleon 2" type="Node2D" parent="MovingPlatforms" unique_id=1989729774]
 
 [node name="MovingPlatform" parent="MovingPlatforms/chameleon 2" unique_id=265266945 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1100, -651)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "GREEN"
 
 [node name="MovingPlatform2" parent="MovingPlatforms/chameleon 2" unique_id=641306300 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1004, -651)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "GREEN"
 
 [node name="MovingPlatform3" parent="MovingPlatforms/chameleon 2" unique_id=426266656 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(908, -651)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "GREEN"
 
 [node name="MovingPlatform4" parent="MovingPlatforms/chameleon 2" unique_id=1063810619 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(813, -651)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "GREEN"
 
 [node name="MovingPlatform5" parent="MovingPlatforms/chameleon 2" unique_id=70862027 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1196, -651)
 speed = 100.0
 platform_distance = 360.0
 platform_color = "GREEN"
 
 [node name="MovingPlatform6" parent="MovingPlatforms/chameleon 2" unique_id=192905594 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(1292, -651)
 speed = 100.0
 platform_distance = 360.0
@@ -3620,6 +3632,7 @@ platform_color = "GREEN"
 [node name="chameleon 3" type="Node2D" parent="MovingPlatforms" unique_id=1768089711]
 
 [node name="MovingPlatform" parent="MovingPlatforms/chameleon 3" unique_id=1981380778 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-978, 118)
 speed = 100.0
 platform_distance = 360.0
@@ -3627,6 +3640,7 @@ direction = "left"
 platform_color = "PURPLE"
 
 [node name="MovingPlatform2" parent="MovingPlatforms/chameleon 3" unique_id=1279420239 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-1074, 118)
 speed = 100.0
 platform_distance = 360.0
@@ -3634,6 +3648,7 @@ direction = "left"
 platform_color = "PURPLE"
 
 [node name="MovingPlatform3" parent="MovingPlatforms/chameleon 3" unique_id=1891050823 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-1170, 118)
 speed = 100.0
 platform_distance = 360.0
@@ -3641,6 +3656,7 @@ direction = "left"
 platform_color = "PURPLE"
 
 [node name="MovingPlatform4" parent="MovingPlatforms/chameleon 3" unique_id=197146134 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-1265, 118)
 speed = 100.0
 platform_distance = 360.0
@@ -3648,6 +3664,7 @@ direction = "left"
 platform_color = "PURPLE"
 
 [node name="MovingPlatform5" parent="MovingPlatforms/chameleon 3" unique_id=1851924794 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-882, 118)
 speed = 100.0
 platform_distance = 360.0
@@ -3655,6 +3672,7 @@ direction = "left"
 platform_color = "PURPLE"
 
 [node name="MovingPlatform6" parent="MovingPlatforms/chameleon 3" unique_id=780540547 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-786, 118)
 speed = 100.0
 platform_distance = 360.0
@@ -3664,6 +3682,7 @@ platform_color = "PURPLE"
 [node name="chameleon 4" type="Node2D" parent="MovingPlatforms" unique_id=868954959]
 
 [node name="MovingPlatform" parent="MovingPlatforms/chameleon 4" unique_id=1930941593 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-978, -651)
 speed = 100.0
 platform_distance = 360.0
@@ -3671,6 +3690,7 @@ direction = "left"
 platform_color = "ORANGE"
 
 [node name="MovingPlatform2" parent="MovingPlatforms/chameleon 4" unique_id=46753128 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-1074, -651)
 speed = 100.0
 platform_distance = 360.0
@@ -3678,6 +3698,7 @@ direction = "left"
 platform_color = "ORANGE"
 
 [node name="MovingPlatform3" parent="MovingPlatforms/chameleon 4" unique_id=1041544251 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-1170, -651)
 speed = 100.0
 platform_distance = 360.0
@@ -3685,6 +3706,7 @@ direction = "left"
 platform_color = "ORANGE"
 
 [node name="MovingPlatform4" parent="MovingPlatforms/chameleon 4" unique_id=1144089195 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-1265, -651)
 speed = 100.0
 platform_distance = 360.0
@@ -3692,6 +3714,7 @@ direction = "left"
 platform_color = "ORANGE"
 
 [node name="MovingPlatform5" parent="MovingPlatforms/chameleon 4" unique_id=1076299068 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-882, -651)
 speed = 100.0
 platform_distance = 360.0
@@ -3699,6 +3722,7 @@ direction = "left"
 platform_color = "ORANGE"
 
 [node name="MovingPlatform6" parent="MovingPlatforms/chameleon 4" unique_id=1636710997 instance=ExtResource("10_lk3oq")]
+z_index = -2
 position = Vector2(-786, -651)
 speed = 100.0
 platform_distance = 360.0

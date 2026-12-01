@@ -185,7 +185,9 @@ horizontal_alignment = 1
 [node name="MusicBody" type="Label" parent="Clip/Roll"]
 layout_mode = 2
 text = "“Underwater” - Cleyton Kauffman (soundcloud.com/cleytonkauffman)
-“Enchanted Tiki 86” - cynicmusic.com"
+“Enchanted Tiki 86” - cynicmusic.com
+“Fantastic Battle Music” - ISAo (OpenGameArt.org)
+“Snowfall” - Kistol (OpenGameArt.org)"
 horizontal_alignment = 1
 autowrap_mode = 3
 

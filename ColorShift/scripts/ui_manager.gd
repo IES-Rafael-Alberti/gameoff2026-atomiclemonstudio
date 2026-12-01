@@ -10,7 +10,7 @@ func _ready() -> void:
 
 func _build_ui() -> void:
 	var canvas := CanvasLayer.new()
-	canvas.layer = 100 # Ensures UI renders on top of everything
+	canvas.layer = 84 # sobre las ruedas (80), bajo los diálogos (85)
 	add_child(canvas)
 
 	# Levels are shown in 16:9 with side bars: keep the HUD inside the
