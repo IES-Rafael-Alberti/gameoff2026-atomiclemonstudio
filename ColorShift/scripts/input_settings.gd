@@ -29,7 +29,10 @@ func get_keyboard_text(action: String) -> String:
 	var physical_keycode := get_physical_keycode(action)
 	if physical_keycode == KEY_NONE:
 		return "—"
-	var keycode := DisplayServer.keyboard_get_keycode_from_physical(physical_keycode as Key)
+	# la web no permite traducir la tecla física a la distribución del teclado
+	var keycode: int = physical_keycode
+	if not OS.has_feature("web"):
+		keycode = DisplayServer.keyboard_get_keycode_from_physical(physical_keycode as Key)
 	var text := OS.get_keycode_string(keycode)
 	match get_key_location(action):
 		KEY_LOCATION_LEFT:
