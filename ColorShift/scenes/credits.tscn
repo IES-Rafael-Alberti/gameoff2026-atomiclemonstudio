@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://tstff5bhvbx0"]
 
 [ext_resource type="Script" uid="uid://crb7aeorjdouf" path="res://scripts/credits.gd" id="1_credits"]
-[ext_resource type="StyleBox" uid="uid://bacbyx8jqo8k7" path="res://shader/Credits_style.tres" id="2_2ckv8"]
+[ext_resource type="Texture2D" path="res://assets/rolling-credits-background.png" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/credits_actor.gd" id="3_actor"]
+[ext_resource type="PackedScene" uid="uid://bshep50s3ur4c" path="res://scenes/chameleon.tscn" id="4_cham"]
+[ext_resource type="PackedScene" uid="uid://dvyi7y4b1e4jd" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" uid="uid://bi6gh0c8y75t3" path="res://scenes/muerte_prueba.tscn" id="6_death"]
+[ext_resource type="PackedScene" uid="uid://d0f6nxim5pt6p" path="res://scenes/snake.tscn" id="7_snake"]
+[ext_resource type="PackedScene" uid="uid://bplvxvjtyj0el" path="res://scenes/frog.tscn" id="8_frog"]
 
-[node name="Credits" type="Control" unique_id=1516133583]
+[node name="Credits" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,61 +18,233 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_credits")
 
-[node name="Panel" type="Panel" parent="." unique_id=1190506987]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("2_2ckv8")
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="PanelContainer" type="PanelContainer" parent="Panel" unique_id=1715334624]
+[node name="Stage" type="Node2D" parent="."]
+
+[node name="Bechamel" type="Node2D" parent="Stage"]
+script = ExtResource("3_actor")
+source_scene = ExtResource("4_cham")
+sprite_path = NodePath("Chameleon")
+sprite_scale = 2.6
+walk_right_animation = &"walk_right"
+walk_left_animation = &"walk_left"
+hop_right_animation = &"jump_right"
+hop_left_animation = &"jump_left"
+idle_animation = &"idle"
+walk_speed = 45.0
+min_x = 60.0
+max_x = 1306.0
+start_x = -100.0
+start_direction = 1
+ground_y = 660.0
+walk_time = Vector2(2.5, 4.0)
+pause_time = Vector2(1.0, 2.0)
+pause_chance = 0.5
+hop_chance = 0.35
+hop_distance = 140.0
+hop_height = 70.0
+hop_duration = 1.0
+
+[node name="Larry" type="Node2D" parent="Stage"]
+script = ExtResource("3_actor")
+source_scene = ExtResource("5_player")
+sprite_path = NodePath("PlayerSkin")
+sprite_scale = 3.2
+walk_right_animation = &"run"
+hop_right_animation = &"jump"
+idle_animation = &"idle"
+walk_speed = 110.0
+min_x = 60.0
+max_x = 1306.0
+start_x = 1450.0
+start_direction = -1
+ground_y = 720.0
+walk_time = Vector2(1.5, 3.0)
+pause_time = Vector2(1.0, 2.0)
+pause_chance = 0.6
+hop_chance = 0.3
+hop_distance = 150.0
+hop_height = 90.0
+hop_duration = 0.8
+
+[node name="LarryDeath" type="Node2D" parent="Stage"]
+script = ExtResource("3_actor")
+source_scene = ExtResource("6_death")
+sprite_path = NodePath("AnimatedSprite2D")
+sprite_scale = 2.4
+walk_right_animation = &"default"
+walk_speed = 0.0
+min_x = 980.0
+max_x = 980.0
+start_x = 980.0
+ground_y = 690.0
+show_time = 4.0
+hide_time = 6.0
+
+[node name="Snake" type="Node2D" parent="Stage"]
+script = ExtResource("3_actor")
+source_scene = ExtResource("7_snake")
+sprite_path = NodePath("Sprite2D")
+sprite_scale = 2.2
+walk_right_animation = &"walk"
+walk_speed = 28.0
+min_x = 40.0
+max_x = 1326.0
+start_x = -80.0
+start_direction = 1
+ground_y = 712.0
+walk_time = Vector2(3.0, 6.0)
+
+[node name="Frog" type="Node2D" parent="Stage"]
+script = ExtResource("3_actor")
+source_scene = ExtResource("8_frog")
+sprite_path = NodePath("Sprite2D")
+sprite_scale = 2.2
+walk_right_animation = &"walk"
+walk_speed = 35.0
+min_x = 40.0
+max_x = 1326.0
+start_x = 1450.0
+start_direction = -1
+ground_y = 680.0
+walk_time = Vector2(2.0, 3.5)
+
+[node name="Shade" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -382.5
-offset_top = -206.0
-offset_right = 382.5
-offset_bottom = 206.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = ExtResource("2_2ckv8")
+mouse_filter = 2
+color = Color(0, 0, 0, 0.75)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/PanelContainer" unique_id=2106079333]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 20
+[node name="Clip" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+clip_contents = true
 
-[node name="Label" type="Label" parent="Panel/PanelContainer/VBoxContainer" unique_id=1735715953]
+[node name="Roll" type="VBoxContainer" parent="Clip"]
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 0
+offset_right = 900.0
+theme_override_constants/separation = 26
+
+[node name="Title" type="Label" parent="Clip/Roll"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "Thanks for playing"
+theme_type_variation = &"TitleLabel"
+text = "COLOR SHIFT"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="Panel/PanelContainer/VBoxContainer" unique_id=1827204669]
+[node name="TitleBody" type="Label" parent="Clip/Roll"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "Hope you enjoyed"
+text = "Atomic Lemon Studio
+GitHub Game Off 2026"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Team" type="Label" parent="Clip/Roll"]
+layout_mode = 2
+theme_type_variation = &"ColumnLabel"
+text = "TEAM"
 horizontal_alignment = 1
 
-[node name="Label3" type="Label" parent="Panel/PanelContainer/VBoxContainer" unique_id=1295593691]
+[node name="TeamBody" type="Label" parent="Clip/Roll"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "<3"
+text = "Sergio - Producer, programmer
+Antonio - Level designer, sound
+Alejandro - Programmer, VFX
+Joel - Lead designer, programmer
+Lorena - Art, marketing
+Gloria - Lead artist"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Music" type="Label" parent="Clip/Roll"]
+layout_mode = 2
+theme_type_variation = &"ColumnLabel"
+text = "MUSIC"
 horizontal_alignment = 1
 
-[node name="Label4" type="Label" parent="Panel/PanelContainer/VBoxContainer" unique_id=4953447]
+[node name="MusicBody" type="Label" parent="Clip/Roll"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "~Atomic Lemon Studios~"
+text = "“Underwater” - Cleyton Kauffman (soundcloud.com/cleytonkauffman)
+“Enchanted Tiki 86” - cynicmusic.com"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SoundEffects" type="Label" parent="Clip/Roll"]
+layout_mode = 2
+theme_type_variation = &"ColumnLabel"
+text = "SOUND EFFECTS"
 horizontal_alignment = 1
 
-[node name="CreditsTimer" type="Timer" parent="." unique_id=156453621]
-wait_time = 2.0
-one_shot = true
+[node name="SoundEffectsBody" type="Label" parent="Clip/Roll"]
+layout_mode = 2
+text = "Light switch - Sound Effect By Nicole Marie T
+“Annulet of Absorption” - CosmicD (freesound.org)
+“7 Eating Crunches” - StarNinjas (CC0)
+Jump, steps, impact, carrot - freesound_community (Pixabay)
+Door - dragon-studio (Pixabay)
+Key - litupsubway (Pixabay)
+Snake rattle - tanweraman (Pixabay)"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[connection signal="timeout" from="CreditsTimer" to="." method="_on_credits_timer_timeout"]
+[node name="MadeWith" type="Label" parent="Clip/Roll"]
+layout_mode = 2
+theme_type_variation = &"ColumnLabel"
+text = "MADE WITH"
+horizontal_alignment = 1
+
+[node name="MadeWithBody" type="Label" parent="Clip/Roll"]
+layout_mode = 2
+text = "Godot Engine (MIT)
+Dialogic (MIT)
+DynaPuff font - The DynaPuff Project Authors (OFL)
+“Replace Color” shader - edo0xff (CC0)"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ThanksSpacer" type="Control" parent="Clip/Roll"]
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+
+[node name="Thanks" type="Label" parent="Clip/Roll"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Thanks for playing!"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -524.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 64.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_type_variation = &"HintLabel"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2
+vertical_alignment = 1

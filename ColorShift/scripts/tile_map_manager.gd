@@ -252,12 +252,12 @@ func _process(_delta: float) -> void:
 			continue
 
 		if props.get("KEY", false):
-			UIManager.show_hint("Press E to pick up the key")
+			UIManager.show_hint("Press %s to pick up the key" % InputSettings.get_action_text("interact"))
 		elif props.get("DOOR", false):
 			if opened_doors.has(cell):
 				UIManager.show_hint("")
 			else:
-				UIManager.show_hint("Press E to open the door")
+				UIManager.show_hint("Press %s to open the door" % InputSettings.get_action_text("interact"))
 		else:
 			UIManager.show_hint("")
 
@@ -461,6 +461,7 @@ func _handle_interaction(
 			MusicAndSounds.play_door_open()
 			UIManager.show_hint("")
 			print("DOOR ENTERED!")
+			GameManager.complete_level(GameManager.current_level_number)
 			SceneManager.change_scene("level_select")
 		else:
 			UIManager.show_message("You need a key", 1.4)
@@ -480,3 +481,13 @@ func _on_button_pressed(button_id: int) -> void:
 				_remove_connected_barrier(cell, barrier_id)
 				UIManager.show_message("Barrier opened!", 1.8)
 				print("Barrier opened with ID: ", button_id)
+
+# Check whether a world position overlaps a spike.
+# This checks every colour, including currently inactive colours.
+func is_spike_at_world_position(world_position: Vector2) -> bool:
+	var local_position: Vector2 = to_local(world_position)
+	var cell: Vector2i = local_to_map(local_position)
+
+	var props: Dictionary = interactive_tiles.get(cell, {})
+
+	return props.get("SPIKE", false)

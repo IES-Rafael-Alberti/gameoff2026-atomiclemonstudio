@@ -7,6 +7,7 @@ const FADE_TIME := 0.5
 
 # A single place to register scenes: name -> path
 const SCENES := {
+	"dialogue_intro": "res://scenes/dialogue_intro.tscn",
 	"main_menu": "res://scenes/main_menu.tscn",
 	"pause_menu": "res://scenes/pause_menu.tscn",
 	"options_menu": "res://scenes/options_menu.tscn",
@@ -16,6 +17,9 @@ const SCENES := {
 	"level_3": "res://scenes/level_3.tscn",
 	"level_4": "res://scenes/level_4.tscn",
 	"level_5": "res://scenes/level_5.tscn",
+	"level_6": "res://scenes/level_6.tscn",
+	"level_7": "res://scenes/level_7.tscn",
+	"level_8": "res://scenes/level_8.tscn",
 	"level_color_test": "res://scenes/level_color_test.tscn",
 	"level_select": "res://scenes/level_select.tscn",
 	"credits": "res://scenes/credits.tscn",
@@ -31,9 +35,10 @@ var _fade_rect: ColorRect
 func _ready() -> void:
 	# Ensure the fade effect works even while the game is paused
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	call_deferred("_configure_starting_scene")
 
 	_fade_layer = CanvasLayer.new()
-	_fade_layer.layer = 100 # above any HUD
+	_fade_layer.layer = 101 # above any HUD
 	add_child(_fade_layer)
 
 	_fade_rect = ColorRect.new()
@@ -43,6 +48,13 @@ func _ready() -> void:
 	_fade_rect.modulate.a = 0.0
 	_fade_layer.add_child(_fade_rect)
 
+func _configure_starting_scene() -> void:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+
+	current_scene_name = scene.scene_file_path.get_file().get_basename()
+	GameManager.configure_for_scene(current_scene_name)
 
 func change_scene(scene_name: String) -> void:
 	var key := scene_name.to_lower()
@@ -61,6 +73,7 @@ func change_scene(scene_name: String) -> void:
 	# Every level starts with the transparent (GREY) wheel, even if the player
 	# already has the second wheel. Menus keep whatever color was active.
 	if _is_level_scene(key):
+		GameManager.configure_for_scene(key)
 		GameManager.reset_color()
 
 	var error := get_tree().change_scene_to_file(SCENES[key])
@@ -86,6 +99,7 @@ func reload_scene() -> void:
 	is_transitioning = true
 
 	# Reset level also reset the color filter
+	GameManager.configure_for_scene(current_scene_name)
 	GameManager.reset_color()
 
 	await _fade_to(1.0)
@@ -95,6 +109,10 @@ func reload_scene() -> void:
 	await _fade_to(0.0)
 
 	is_transitioning = false
+
+
+func cover_screen() -> void:
+	_fade_rect.modulate.a = 1.0
 
 
 func get_current_scene() -> String:

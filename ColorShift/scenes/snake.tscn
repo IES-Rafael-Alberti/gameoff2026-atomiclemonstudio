@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://d0f6nxim5pt6p"]
+
+[ext_resource type="Script" uid="uid://6rk6hn2h83of" path="res://scripts/snake.gd" id="1_16tbv"]
+[ext_resource type="Texture2D" uid="uid://bkh106l0foh77" path="res://assets/animations/snake_walk.png" id="1_baghe"]
+[ext_resource type="Texture2D" uid="uid://bo03bxm4rg8cr" path="res://assets/animations/snake_hit_sheet.png" id="2_yc36x"]
+[ext_resource type="Script" uid="uid://85lcr33hr45a" path="res://scripts/snake_state_machine.gd" id="3_fsm"]
+[ext_resource type="Texture2D" uid="uid://lsc0orvclpq7" path="res://assets/animations/snake_confused.png" id="3_uotcb"]
+[ext_resource type="Script" uid="uid://bqg7mg6xj3lv0" path="res://scripts/snake_walk.gd" id="4_walk"]
+[ext_resource type="Script" uid="uid://dc56aoed5lv7s" path="res://scripts/snake_chase.gd" id="5_chase"]
+[ext_resource type="Script" uid="uid://dq7f0eupkq2k6" path="res://scripts/snake_stun.gd" id="6_stun"]
+[ext_resource type="Script" uid="uid://ctee6ra80sjv3" path="res://scripts/snake_hitzone.gd" id="7_hitzone"]
+[ext_resource type="PackedScene" uid="uid://ba0vxb4x3gmbr" path="res://scenes/enemy_killzone.tscn" id="8_killzone"]
+[ext_resource type="Script" uid="uid://bgltyx86oydlf" path="res://scripts/snake_sound.gd" id="9_sound"]
+[ext_resource type="AudioStream" uid="uid://bo1dwdpgipytq" path="res://bso_colorshift/enemy sounds/tanweraman-snake-rattle-sound-hq-240150.mp3" id="10_rattle"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(74, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_0"]
+atlas = ExtResource("2_yc36x")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_1"]
+atlas = ExtResource("2_yc36x")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_2"]
+atlas = ExtResource("2_yc36x")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_3"]
+atlas = ExtResource("2_yc36x")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit_4"]
+atlas = ExtResource("2_yc36x")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21w4a"]
+atlas = ExtResource("3_uotcb")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1qxe"]
+atlas = ExtResource("3_uotcb")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_px58k"]
+atlas = ExtResource("3_uotcb")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_0"]
+atlas = ExtResource("1_baghe")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_1"]
+atlas = ExtResource("1_baghe")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_2"]
+atlas = ExtResource("1_baghe")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_3"]
+atlas = ExtResource("1_baghe")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_4"]
+atlas = ExtResource("1_baghe")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk_5"]
+atlas = ExtResource("1_baghe")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_snake"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hit_4")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21w4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1qxe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_px58k")
+}],
+"loop": 1,
+"name": &"stun",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk_5")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(74, 12)
+
+[node name="Snake" type="CharacterBody2D" unique_id=820209814]
+z_index = 3
+script = ExtResource("1_16tbv")
+patrol_mode = 0
+patrol_distance = 200.0
+patrol_start = 1
+movement_speed = 100.0
+detection_range = 200.0
+detection_height = 80.0
+detection_speed = 180.0
+stomp_bounce = 100.0
+stomp_slide = 280.0
+stun_duration = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=698599160]
+position = Vector2(0, 12)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=89505285]
+sprite_frames = SubResource("SpriteFrames_snake")
+animation = &"stun"
+frame_progress = 0.21375065
+
+[node name="SnakeState" type="Node" parent="." unique_id=1008413017 node_paths=PackedStringArray("initial_snakestate", "snake", "sprite")]
+script = ExtResource("3_fsm")
+initial_snakestate = NodePath("SnakeWalk")
+snake = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="SnakeWalk" type="Node" parent="SnakeState" unique_id=1970647246 node_paths=PackedStringArray("snake", "sprite")]
+script = ExtResource("4_walk")
+snake = NodePath("../..")
+sprite = NodePath("../../Sprite2D")
+
+[node name="SnakeChase" type="Node" parent="SnakeState" unique_id=1542113106 node_paths=PackedStringArray("snake", "sprite")]
+script = ExtResource("5_chase")
+snake = NodePath("../..")
+sprite = NodePath("../../Sprite2D")
+
+[node name="SnakeStun" type="Node" parent="SnakeState" unique_id=1039495317 node_paths=PackedStringArray("snake", "sprite")]
+script = ExtResource("6_stun")
+snake = NodePath("../..")
+sprite = NodePath("../../Sprite2D")
+
+[node name="Hitzone" type="Node2D" parent="." unique_id=2128587880]
+script = ExtResource("7_hitzone")
+
+[node name="Area2D" type="Area2D" parent="Hitzone" unique_id=2034859840]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitzone/Area2D" unique_id=1704790182]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="Killzone" parent="." unique_id=1350981964 node_paths=PackedStringArray("hitzone") instance=ExtResource("8_killzone")]
+position = Vector2(0, 12)
+hitzone = NodePath("../Hitzone/Area2D")
+
+[node name="Area2D" parent="Killzone" index="0" unique_id=1807469130]
+scale = Vector2(1.95, 0.95)
+
+[node name="Rattle" type="AudioStreamPlayer2D" parent="." unique_id=1744001001]
+stream = ExtResource("10_rattle")
+max_distance = 500.0
+attenuation = 1.5
+script = ExtResource("9_sound")
+
+[connection signal="body_entered" from="Hitzone/Area2D" to="Hitzone" method="_on_area_2d_body_entered"]
+
+[editable path="Killzone"]
